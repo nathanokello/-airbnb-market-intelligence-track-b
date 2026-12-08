@@ -1,0 +1,33 @@
+# --- Data: never commit raw or large working data ---
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# DuckDB / parquet / database files
+*.duckdb
+*.duckdb.wal
+*.db
+*.sqlite
+*.parquet
+
+# --- Python ---
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+*.egg-info/
+.pytest_cache/
+
+# --- Outputs: keep figures/tables as evidence; ignore scratch files ---
+outputs/**/*.tmp
+
+# --- Tooling / OS ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# --- Secrets ---
+.env
+*.key
