@@ -7796,7 +7796,7 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8ce649e7">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=576d1d44">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7813,7 +7813,7 @@ causation; all findings are associations in the supplied records.</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c4a15c2b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3f10b0e9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7881,7 +7881,7 @@ almost always tiny; practical significance is reported alongside statistical sig
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=343e61da">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=96040b67">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7891,7 +7891,7 @@ almost always tiny; practical significance is reported alongside statistical sig
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bfdad0d8">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=407779c4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7959,7 +7959,7 @@ Focal cities: ['Paris', 'New York', 'Cape Town']
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1847dee5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f33071d0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7970,7 +7970,64 @@ loaded fully into memory. <code>Listings.csv</code> is small enough for pandas.<
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=08bf146d">
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f5d82ffb">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="1.0-How-the-four-files-are-connected">1.0 How the four files are connected<a class="anchor-link" href="#1.0-How-the-four-files-are-connected">¶</a></h3><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Role</th>
+<th>Grain (one row =)</th>
+<th>Key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Listings.csv</code></td>
+<td>entity table — the properties</td>
+<td>one listing</td>
+<td>PK <code>listing_id</code> (unique, 0 duplicates)</td>
+</tr>
+<tr>
+<td><code>Reviews.csv</code></td>
+<td>event table — review activity</td>
+<td>one review event</td>
+<td>FK <code>listing_id</code> → <code>Listings.listing_id</code></td>
+</tr>
+<tr>
+<td><code>Listings_data_dictionary.csv</code></td>
+<td>metadata</td>
+<td>one field definition</td>
+<td>field name</td>
+</tr>
+<tr>
+<td><code>Reviews_data_dictionary.csv</code></td>
+<td>metadata</td>
+<td>one field definition</td>
+<td>field name</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Relationship:</strong> one-to-many (one listing → many reviews). Not every listing has reviews, so the
+join must be a LEFT join if all listings are to be retained.</p>
+<p><strong>Grain matters — the fan-out trap.</strong> Joining <code>Reviews</code> to <code>Listings</code> without first aggregating
+reviews to one row per listing repeats each listing once per review, so heavily-reviewed listings
+dominate any average. On this data the mean advertised price moves from <strong>608.79</strong> (correct,
+listing level) to <strong>108.10</strong> (naive join). Review data is therefore always aggregated to listing
+level <em>before</em> joining.</p>
+<p><strong>Truncation.</strong> The supplied <code>Reviews.csv</code> holds 1,048,575 rows (= 2²⁰ − 1) and is sorted by
+<code>listing_id</code> ascending, so it was cut at the end of that sort: coverage is 24.2% of listings with
+id &lt; 1M, 22.7% for id 1M–10M and only 9.2% for id ≥ 10M, and 123,906 listings are never covered.
+The loss is therefore <strong>systematic, not random</strong> — the extract over-represents older listings.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=dd0ad58d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7999,7 +8056,13 @@ loaded fully into memory. <code>Listings.csv</code> is small enough for pandas.<
 <pre>Listings.csv : 279,712 rows x 33 columns
 listing_id unique (no duplicate PK): True
 Cities represented: 10
-Room types: ['Entire place', 'Hotel room', 'Private room', 'Shared room']
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Room types: ['Entire place', 'Hotel room', 'Private room', 'Shared room']
 </pre>
 </div>
 </div>
@@ -8128,7 +8191,7 @@ Room types: ['Entire place', 'Hotel room', 'Private room', 'Shared room']
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2ca0d83b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3dc1e04d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8420,7 +8483,7 @@ Room types: ['Entire place', 'Hotel room', 'Private room', 'Shared room']
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1db89b90">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=149e5d65">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8430,7 +8493,7 @@ Room types: ['Entire place', 'Hotel room', 'Private room', 'Shared room']
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=70fc8e21">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=54671f23">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8472,7 +8535,7 @@ neighbourhood analysis and host-response comparisons are not defensible on this 
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bda25432">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0c5754fa">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8522,7 +8585,7 @@ WARNING: Reviews.csv is TRUNCATED. Review-count metrics below are PROVISIONAL on
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=342d3cb2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=baedbcfd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8539,7 +8602,7 @@ scales differ by currency. Flagged rows stay in the data for a robustness check.
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f2d4d9f5">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=54c45685">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8661,7 +8724,7 @@ Flagged extreme prices (Q3 + 3*IQR, per city): 12,185
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a6c2e6e5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a75387d0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8671,7 +8734,7 @@ Flagged extreme prices (Q3 + 3*IQR, per city): 12,185
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=33f12d18">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e91e5bef">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8852,7 +8915,7 @@ Flagged extreme prices (Q3 + 3*IQR, per city): 12,185
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d02610e3">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c74d3704">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8863,7 +8926,7 @@ scale. The currencies differ, so Figure 2 compares distribution <em>shape and sp
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=aa037655">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=255d6c0a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8895,7 +8958,7 @@ scale. The currencies differ, so Figure 2 compares distribution <em>shape and sp
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a6f4893f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=614d468a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8936,7 +8999,7 @@ scale. The currencies differ, so Figure 2 compares distribution <em>shape and sp
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e3173e52">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f1489b1d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8946,7 +9009,7 @@ scale. The currencies differ, so Figure 2 compares distribution <em>shape and sp
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c45f5860">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cb8b890f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8986,7 +9049,7 @@ scale. The currencies differ, so Figure 2 compares distribution <em>shape and sp
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=848b0d9d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8a856dda">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8996,7 +9059,7 @@ scale. The currencies differ, so Figure 2 compares distribution <em>shape and sp
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2b07c9f0">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5b471ad5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9035,7 +9098,7 @@ scale. The currencies differ, so Figure 2 compares distribution <em>shape and sp
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=800856da">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4a9757f5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9045,7 +9108,7 @@ scale. The currencies differ, so Figure 2 compares distribution <em>shape and sp
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8222a90d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=371e77bf">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9092,7 +9155,7 @@ scale. The currencies differ, so Figure 2 compares distribution <em>shape and sp
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c917d7f1">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9235d710">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9102,7 +9165,7 @@ scale. The currencies differ, so Figure 2 compares distribution <em>shape and sp
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0efe1d9b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ab08d312">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9137,7 +9200,7 @@ scale. The currencies differ, so Figure 2 compares distribution <em>shape and sp
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=249bc8d5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=75ca9f90">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9159,7 +9222,7 @@ Conventional reading: 0.01 small, 0.06 medium, 0.14 large.</li>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d58786be">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=68b2f516">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9169,7 +9232,7 @@ Conventional reading: 0.01 small, 0.06 medium, 0.14 large.</li>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=03045930">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bda4ec16">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9508,7 +9571,7 @@ Dunn post-hoc — Cape Town (ZAR)
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d0e44d85">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c1d39496">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9518,7 +9581,7 @@ Dunn post-hoc — Cape Town (ZAR)
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9d7c3bb7">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a3f137f9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9737,7 +9800,7 @@ Dunn post-hoc — Cape Town (ZAR)
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4a0b0131">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7b58ec1f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9747,7 +9810,7 @@ Dunn post-hoc — Cape Town (ZAR)
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f26eb778">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=85edcf31">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9899,7 +9962,7 @@ Dunn post-hoc — Cape Town (ZAR)
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bb2c48aa">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cb5fc4ec">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9911,7 +9974,7 @@ difference between <em>statistical</em> and <em>practical</em> significance.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bc3e13e8">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7e5e160a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10104,7 +10167,7 @@ ratings differ by room type in principle, but by ~1 rating point in practice.
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=06ab8e3c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4c65052f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10336,7 +10399,7 @@ Dunn post-hoc on ratings — Cape Town (ZAR)
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=60ca7353">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3071681c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10347,7 +10410,7 @@ of listings and host indicators for ~54–60%, so pairwise n is reported per cit
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d0dc3a83">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6cac2679">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10616,7 +10679,7 @@ of listings and host indicators for ~54–60%, so pairwise n is reported per cit
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2519be0f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9a37f098">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10651,7 +10714,7 @@ of listings and host indicators for ~54–60%, so pairwise n is reported per cit
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a5c452a9">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0e3db3fd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10661,7 +10724,7 @@ of listings and host indicators for ~54–60%, so pairwise n is reported per cit
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8cc25f0b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=09dc7f4f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10760,7 +10823,7 @@ of listings and host indicators for ~54–60%, so pairwise n is reported per cit
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c0454ac6">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6fb41709">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10772,7 +10835,7 @@ the cells below run automatically.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8f9d80da">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9601dada">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10820,7 +10883,7 @@ the cells below run automatically.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c1474a68">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8a25f84f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10862,7 +10925,7 @@ Reporting a review-count/score correlation on 19.5% of reviews would be biased.
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=62f87788">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1465d37d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10881,7 +10944,7 @@ patterns (district is 87% missing); review-activity links until the full Reviews
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=213dee57">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5737d736">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10937,17 +11000,23 @@ patterns (district is 87% missing); review-activity links until the full Reviews
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d96725a9">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bb2844ba">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="9-%C2%B7-Reproducibility">9 · Reproducibility<a class="anchor-link" href="#9-%C2%B7-Reproducibility">¶</a></h2>
+<h2 id="9-%C2%B7-Reproducibility">9 · Reproducibility<a class="anchor-link" href="#9-%C2%B7-Reproducibility">¶</a></h2><p><strong>Validation.</strong> <code>scripts/01_validate.py</code> re-derives every headline number with an independent tool
+(DuckDB rather than pandas) and recomputes all exported H1/H2 statistics from the raw file,
+asserting they match the saved tables. It fails loudly on the known Reviews gap rather than
+passing silently.</p>
+<p><strong>Deliverable status</strong> is tracked in <code>docs/success_criteria.md</code>; cleaning decisions in
+<code>cleaning_log.md</code>; data quality in <code>docs/data_quality_summary.md</code>; the written report in
+<code>reports/analytical_report.md</code>.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=03a6a083">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=478783a2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>

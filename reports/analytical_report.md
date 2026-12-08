@@ -245,6 +245,16 @@ Host acceptance rate shows no meaningful association (ρ between −0.07 and +0.
 cities non-significant), so it is reported as a **null finding**: accepting more bookings does not
 detectably affect ratings in this extract.
 
+### Per-hypothesis limitations
+
+| Hypothesis | Limitation specific to this test |
+|---|---|
+| **H1** price by room type | ε² depends on group size — Paris (64,628) yields smaller ε² than Sydney (33,630) for a similar price gap, so effect sizes are not directly comparable across cities of different size. Observational: room type is not randomly assigned, so H1 cannot establish that room type *causes* the price difference; room type is also confounded with neighbourhood and property type. |
+| **H2** capacity vs price | Pairwise deletion on `bedrooms` removes 10.5% of listings and those are likely smaller properties, which may inflate the association. ρ measures monotonic association only, not the size of a price change per extra bedroom. Capacity is itself bundled with location and property type. |
+| **H4** rating by room type | Only 67.3% of listings have a rating, and unrated listings are not a random subset (typically newer or inactive), so the result describes **rated listings only**. Ratings are also the platform's aggregate and may be censored near 100, which compresses differences. |
+| **H5** host indicators vs rating | `host_response_rate` is missing for 46% of listings and `host_acceptance_rate` for 40%, so each city keeps only ~25–55% of listings (e.g. Hong Kong n = 3,174). Response rate is a coarse, self-reported platform estimate, and a host with many listings is repeated across listings, so observations are not fully independent. |
+| **H3** (deferred) | Cannot be tested on the supplied extract: only 11.7% of listings have any review record, and the truncation is biased toward older listings. |
+
 ### Sensitivity to extreme prices
 
 Re-running H1 and H2 with per-city far-out prices removed leaves conclusions intact:

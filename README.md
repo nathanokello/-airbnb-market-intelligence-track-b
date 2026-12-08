@@ -116,13 +116,56 @@ Full numbers: `reports/analytical_report.md`, `outputs/tables/`, and the execute
 - Unequal city sizes, extreme prices and uneven review activity affect comparisons.
 - **Association is not causation.**
 
+### Where everything lives
+
+| Need | File |
+|---|---|
+| Success criteria & status | `docs/success_criteria.md` |
+| Every cleaning decision | `cleaning_log.md` |
+| Data-quality assessment | `docs/data_quality_summary.md` |
+| Written analytical report | `reports/analytical_report.md` |
+| Contribution & collaboration evidence | `docs/contribution_and_collaboration.md` |
+| Improvements after feedback | `docs/feedback_and_improvements.md` |
+| Presentation script | `presentation/outline.md` |
+| LinkedIn / X drafts | `docs/social_posts.md` |
+| Runnable validation | `scripts/01_validate.py` |
+
 ## 8. Deliverables checklist
 
-- [ ] Reproducible notebook (runs top-to-bottom)
-- [ ] Data-quality summary
-- [ ] ≥5 visualisations
-- [ ] Statistical analysis report (9 sections)
-- [ ] Findings & recommendations
-- [ ] Reproduction instructions (this file + `requirements.txt`)
-- [ ] Presentation (5–10 min)
-- [ ] GitHub / LinkedIn / X posts (#AnalystLabAfrica)
+### Track B deliverables
+
+- [x] Reproducible notebook (runs top-to-bottom, 0 errors) — `notebooks/01_airbnb_trackB.ipynb`
+- [x] Data-quality summary — `docs/data_quality_summary.md`
+- [x] ≥5 visualisations — **9** in `outputs/figures/`
+- [x] Statistical analysis report (9 sections) — `reports/analytical_report.md`
+- [x] Research findings and recommendations (7, each evidence-linked)
+- [x] Instructions for reproducing the analysis — §5 above + `requirements.txt`
+
+### Final submission
+
+- [x] Code and working files — `scripts/`, `notebooks/`
+- [x] README (purpose, tools, setup, methodology, assumptions, limitations)
+- [x] Evidence of data inspection, validation and testing — `cleaning_log.md`, `scripts/01_validate.py`, `docs/data_quality_summary.md`
+- [x] Evidence of individual contribution and collaboration — `docs/contribution_and_collaboration.md`
+- [x] Record of improvements made after feedback — `docs/feedback_and_improvements.md`
+- [ ] Recorded presentation (5–10 min) — script ready at `presentation/outline.md` **(your action)**
+- [x] Clear file names and folder structure
+- [x] Success criteria (12, with evidence) — `docs/success_criteria.md`
+
+### Professional development
+
+- [ ] GitHub repo updated — local repo ready, remote not yet created **(your action)**
+- [ ] LinkedIn post tagging AnalystLab Africa — draft at `docs/social_posts.md` **(your action)**
+- [ ] X post tagging @analystlabafric — draft at `docs/social_posts.md` **(your action)**
+- [x] #AnalystLabAfrica included in both drafts
+
+### Open data item
+
+- [ ] **Complete `Reviews.csv` (5,373,143 rows)** — closes H3 and the duplicate-review-ID check.
+      The notebook detects completeness automatically and runs the deferred cells on its own.
+
+### Final check before submitting
+
+```powershell
+.\.venv\Scripts\python.exe scripts\01_validate.py    # 31/32 pass; 1 expected failure = Reviews gap
+```
