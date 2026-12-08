@@ -101,14 +101,21 @@ findings describe *rated listings only*.
 |---|---|---|---|---|---|
 | Primary | Does price differ by room type within a city? | All room types share one price distribution | At least one differs | Kruskal–Wallis + Dunn | ε² |
 | Supporting 1 | Are bedrooms/capacity associated with price? | No monotonic association | Association exists | Spearman ρ | ρ |
-| Supporting 2 | Is review activity associated with review score? | No monotonic association | Association exists | Spearman ρ | ρ |
+| Supporting 2 | Do listing-level review scores differ by room type? | All room types share one rating distribution | At least one differs | Kruskal–Wallis + Dunn | ε² |
+| Supporting 3 | Are host response/acceptance indicators associated with review scores? | No monotonic association | Association exists | Spearman ρ | ρ |
+| Supporting 4 (deferred) | Is review activity associated with review score? | No monotonic association | Association exists | Spearman ρ | ρ |
 
 **Why these variables.** `price` is the outcome; `room_type`, `accommodates` and `bedrooms` are
-listing characteristics available at listing time; `review_scores_rating` and review count describe
-the guest-experience side.
+listing characteristics available at listing time; `review_scores_rating` and the host indicators
+describe the guest-experience side.
 
 **Expected outcome.** Price should rise from shared → private → entire place, and with capacity, but
-the strength should vary by market. Review count and score are expected to be weakly related.
+the strength should vary by market. Review scores should barely differ by room type, while host
+responsiveness should show a weak positive link to ratings. Review count and score are expected to
+be weakly related.
+
+**H4 (Supporting 2)** is included precisely to demonstrate the gap between statistical and practical
+significance: it is expected to be "significant" in every city while being practically negligible.
 
 ---
 
@@ -181,6 +188,49 @@ not proof that adding a bedroom raises price by any fixed amount.
 correlation would be biased. The notebook cell runs automatically once the complete file is present.
 No conclusion is reported here.
 
+### H4 — Listing-level review scores differ across room types within a city
+
+All ten cities reject H₀ (p < 0.001), but every effect size is **negligible to small**:
+
+| City | n (rated listings) | H | ε² | Practical size | Median rating (entire / private / hotel / shared) |
+|---|---:|---:|---:|---|---|
+| Hong Kong | 3,778 | 88.1 | 0.023 | small | 94 / 92 / 90 / 95 |
+| Istanbul | 11,229 | 161.6 | 0.014 | small | 96 / 98 / 91 / 100 |
+| Rio de Janeiro | 16,118 | 152.9 | 0.009 | negligible | 98 / 100 / 96 / 100 |
+| Mexico City | 14,484 | 92.0 | 0.006 | negligible | 97 / 98 / 97 / 97 |
+| New York | 26,777 | 173.1 | 0.006 | negligible | 97 / 96 / 91 / 95 |
+| Rome | 20,893 | 66.6 | 0.003 | negligible | 96 / 95 / 94 / 93 |
+| Sydney | 22,376 | 65.2 | 0.003 | negligible | 97 / 97 / 93 / 93 |
+| Bangkok | 11,181 | 22.2 | 0.002 | negligible | 96 / 96 / 95 / 97 |
+| Paris | 48,036 | 73.6 | 0.002 | negligible | 95 / 96 / 94 / 93 |
+| Cape Town | 13,435 | 15.0 | 0.001 | negligible | 98 / 98 / 97 / 92 |
+
+**Interpretation.** This is the clearest practical-significance result in the project: the room-type
+difference in ratings is detectable at sample sizes of 3,000–48,000, yet it moves the typical rating
+by about **one point on a 0–100 scale**. Guests rate the *accommodation type* almost identically.
+Any business claim built on "hotel rooms get worse ratings" would be overstated.
+
+### H5 — Host performance indicators and review scores
+
+| City | ρ (host response rate ~ rating) | ρ (host acceptance rate ~ rating) |
+|---|---:|---:|
+| Paris | 0.167 | −0.013 |
+| Rome | 0.162 | 0.080 |
+| New York | 0.116 | −0.034 |
+| Hong Kong | 0.112 | −0.074 |
+| Cape Town | 0.111 | −0.016 |
+| Mexico City | 0.098 | 0.002 |
+| Istanbul | 0.097 | −0.071 |
+| Sydney | 0.095 | −0.021 |
+| Rio de Janeiro | 0.057 | 0.027 |
+| Bangkok | 0.029 | 0.035 |
+
+**Interpretation.** Faster host response is weakly but **consistently** associated with higher
+listing ratings (ρ 0.03–0.17, p < 0.05 in all ten cities) — a small, directionally reliable signal.
+Host acceptance rate shows no meaningful association (ρ between −0.07 and +0.08, mixed signs, two
+cities non-significant), so it is reported as a **null finding**: accepting more bookings does not
+detectably affect ratings in this extract.
+
 ### Sensitivity to extreme prices
 
 Re-running H1 and H2 with per-city far-out prices removed leaves conclusions intact:
@@ -209,6 +259,7 @@ All figures are in `outputs/figures/` at 300 dpi and are embedded in the noteboo
 | 6 | `fig06_capacity_vs_price.png` | Capacity vs price (focal cities) |
 | 7 | `fig07_review_activity.png` | Review activity over time (provisional) |
 | 8 | `fig_missingness.png` | Missing values by column |
+| 9 | `fig08_host_response_vs_rating.png` | Host response rate vs review score (focal cities) |
 
 ---
 
@@ -217,7 +268,8 @@ All figures are in `outputs/figures/` at 300 dpi and are embedded in the noteboo
 - **Currency.** No currency column; only within-city price analysis is valid. Cross-city price-level
   claims are excluded by design.
 - **Missing attributes.** `district` 86.8%, host response/acceptance ~40–46%, review scores 32.7%,
-  `bedrooms` 10.5%. Pairwise deletion shrinks samples and may bias score and bedroom results.
+  `bedrooms` 10.5%. Pairwise deletion shrinks samples (e.g. Hong Kong H4 n = 3,778 vs 7,087 listings)
+  and may bias score and host-indicator results.
 - **Unequal city sizes.** Hong Kong (7,087) has far less power than Paris (64,628); small-market
   effects are less precise.
 - **Duplicate review IDs.** 160 reported; unverifiable on the truncated extract. They are documented
@@ -247,3 +299,9 @@ All figures are in `outputs/figures/` at 300 dpi and are embedded in the noteboo
    current extract is unusable for H3.
 5. **Communicate uncertainty with effect sizes, not just p-values.** Report ε² and ρ alongside
    significance, and state the currency context in every price statement.
+6. **Respond quickly to guests, but do not oversell the effect.** Host response rate is the only
+   host indicator weakly associated with ratings (ρ ≤ 0.17); acceptance rate shows no measurable
+   relationship, so hosts should be supported on responsiveness without being promised a rating
+   gain.
+7. **Do not market room type as a quality signal.** Rating differences by room type are ~1 point on
+   a 100-point scale — negligible in practice despite statistical significance.

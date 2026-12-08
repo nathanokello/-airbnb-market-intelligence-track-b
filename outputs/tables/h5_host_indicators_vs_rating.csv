@@ -1,0 +1,21 @@
+city,currency,pair,n,rho,p_value,effect
+Bangkok,THB,host_response_rate ~ review_scores_rating,7771,0.029,1.19e-02,weak
+Cape Town,ZAR,host_response_rate ~ review_scores_rating,10786,0.111,5.10e-31,weak
+Hong Kong,HKD,host_response_rate ~ review_scores_rating,3174,0.112,2.32e-10,weak
+Istanbul,TRY,host_response_rate ~ review_scores_rating,9147,0.097,1.07e-20,weak
+Mexico City,MXN,host_response_rate ~ review_scores_rating,11619,0.098,2.57e-26,weak
+New York,USD,host_response_rate ~ review_scores_rating,13646,0.116,2.52e-42,weak
+Paris,EUR,host_response_rate ~ review_scores_rating,18442,0.167,1.09e-115,weak
+Rio de Janeiro,BRL,host_response_rate ~ review_scores_rating,13219,0.057,7.36e-11,weak
+Rome,EUR,host_response_rate ~ review_scores_rating,13199,0.162,1.88e-78,weak
+Sydney,AUD,host_response_rate ~ review_scores_rating,10081,0.095,1.38e-21,weak
+Bangkok,THB,host_acceptance_rate ~ review_scores_rating,8212,0.035,1.42e-03,weak
+Cape Town,ZAR,host_acceptance_rate ~ review_scores_rating,11189,-0.016,8.14e-02,weak
+Hong Kong,HKD,host_acceptance_rate ~ review_scores_rating,2925,-0.074,6.56e-05,weak
+Istanbul,TRY,host_acceptance_rate ~ review_scores_rating,9241,-0.071,8.02e-12,weak
+Mexico City,MXN,host_acceptance_rate ~ review_scores_rating,12534,0.002,8.03e-01,weak
+New York,USD,host_acceptance_rate ~ review_scores_rating,17317,-0.034,7.19e-06,weak
+Paris,EUR,host_acceptance_rate ~ review_scores_rating,26319,-0.013,3.36e-02,weak
+Rio de Janeiro,BRL,host_acceptance_rate ~ review_scores_rating,12837,0.027,1.98e-03,weak
+Rome,EUR,host_acceptance_rate ~ review_scores_rating,16329,0.08,7.08e-25,weak
+Sydney,AUD,host_acceptance_rate ~ review_scores_rating,12092,-0.021,2.21e-02,weak

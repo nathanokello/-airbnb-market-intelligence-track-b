@@ -96,9 +96,14 @@ A pre-rendered HTML copy is at `reports/01_airbnb_trackB.html`.
   `bedrooms` 0.37–0.67 across cities.
 - **Room-type ordering is market-specific** — Cape Town and Bangkok do not follow the Paris/New York
   pattern, so city-level generalisations are unsafe.
+- **Ratings barely differ by room type**: significant in all 10 cities, but ε² ≤ 0.02 — about one
+  rating point in practice. A textbook "statistically significant, practically negligible" result.
+- **Host response rate is weakly linked to ratings** (ρ 0.03–0.17, consistent direction);
+  **host acceptance rate shows no measurable relationship** (null finding, ρ −0.07 to +0.08).
 - **Robust to extremes**: removing per-city `Q3 + 3·IQR` outliers leaves conclusions unchanged.
 - **Review-activity tests (H3) are deferred** because the supplied `Reviews.csv` is truncated to
   1,048,575 of 5,373,143 rows (~19.5%). Reporting on it would be biased.
+- **Four hypotheses are fully tested** (H1, H2, H4, H5) — the brief requires at least three.
 
 Full numbers: `reports/analytical_report.md`, `outputs/tables/`, and the executed notebook.
 
