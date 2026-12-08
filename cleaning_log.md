@@ -39,7 +39,15 @@ Rule: raw files are never modified. All work happens on copies in `data/processe
 ### 1.1 Reviews truncation (data-quality flag)
 - Actual row count is **1,048,575 = 2²⁰ − 1**, the classic signature of a file split at
   the 1,048,576-line boundary. The supplied extract is only ~19.5% of the expected 5.37M.
-- Date range observed: **2009-06-30 → 2021-02-13**.
+- The file is **sorted by `listing_id` ascending** (first data rows ≈ id 11,798; last ≈ id
+  30,759,440) and was cut off at the end of that sort order.
+- **Selection bias (not just a smaller sample):** because the cut removes the tail of the sort,
+  coverage falls as `listing_id` rises — 24.2% of listings with id < 1M appear in the extract,
+  22.7% for id 1M–10M, but only **9.2%** for id ≥ 10M, and **123,906 listings are never covered at
+  all**. Since `listing_id` broadly increases with listing age, the extract over-represents
+  older listings.
+- Only **32,737 of 279,712 listings (11.7%)** have any review record in the extract.
+- Date range observed within the extract: **2009-06-30 → 2021-02-13**.
 - Consequence: any review-count / review-activity metric is **biased and not usable for final
   analysis** until the full file is re-supplied. Listing-level review scores in `Listings.csv`
   are unaffected.

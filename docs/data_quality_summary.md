@@ -18,9 +18,20 @@
 
 ### Reviews truncation
 `1,048,575 = 2²⁰ − 1` — the exact signature of a file split at the 1,048,576-line boundary.
-Dates run 2009-06-30 → 2021-02-13. **Any review-count metric on this extract is biased**; review
-analysis is deferred until the complete 5.37M-row file is supplied. Listing-level review scores
-(`review_scores_*`) come from `Listings.csv` and are unaffected.
+Dates run 2009-06-30 → 2021-02-13. The file is **sorted by `listing_id` ascending** and was cut off
+at the end of that sort, which creates a **selection bias**, not merely a smaller sample:
+
+| `listing_id` band | Listings | With reviews in extract | Coverage |
+|---|---:|---:|---:|
+| < 1M | 6,291 | 1,523 | 24.2% |
+| 1M – 10M | 44,478 | 10,090 | 22.7% |
+| ≥ 10M | 228,943 | 21,124 | **9.2%** |
+
+Only **32,737 of 279,712 listings (11.7%)** have any review record, and **123,906 listings are never
+covered**. Because `listing_id` broadly increases with listing age, the extract over-represents
+older listings. **Any review-count metric on this extract is biased**; review analysis is deferred
+until the complete 5.37M-row file is supplied. Listing-level review scores (`review_scores_*`) come
+from `Listings.csv` and are unaffected.
 
 ---
 

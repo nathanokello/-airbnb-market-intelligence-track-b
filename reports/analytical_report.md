@@ -68,8 +68,13 @@ which is why the truncated Reviews file blocks H3 completely rather than partial
 - All price analysis is **within-city**; no raw cross-currency comparison is made.
 
 **Critical data-quality flag.** `Reviews.csv` contains exactly 1,048,575 rows (2²⁰ − 1), i.e. only
-~19.5% of the expected records — a truncation artefact. Review-activity results are provisional;
-H3 is deferred until the full file is available.
+~19.5% of the expected records — a truncation artefact. The file is sorted by `listing_id`
+ascending and was cut off at the end of that sort, so the loss is **systematic rather than random**:
+coverage is 24.2% of listings with id < 1M, 22.7% for id 1M–10M, but only 9.2% for id ≥ 10M, and
+123,906 listings have no review record at all. Only 32,737 of 279,712 listings (11.7%) appear
+with reviews, and because `listing_id` broadly increases with listing age the extract
+over-represents older listings. Review-activity results are therefore provisional and H3 is
+deferred until the full file is available.
 
 ---
 
@@ -289,7 +294,10 @@ All figures are in `outputs/figures/` at 300 dpi and are embedded in the noteboo
 - **Extreme prices.** Flagged per city and tested for sensitivity; results hold, but advertised
   luxury prices still inflate means.
 - **No bookings or occupancy.** Prices are advertised prices, not revenue or profit.
-- **Truncated Reviews file.** Review-activity metrics are provisional; H3 is deferred.
+- **Truncated Reviews file.** Review-activity metrics are provisional; H3 is deferred. The truncation
+  is non-random: coverage falls from 24.2% of low-`listing_id` listings to 9.2% of high-`listing_id`
+  listings, so the extract over-represents older listings and cannot support an unbiased
+  review-activity claim.
 - **Association ≠ causation.** No causal claim is made about room type, capacity or reviews.
 
 ---
