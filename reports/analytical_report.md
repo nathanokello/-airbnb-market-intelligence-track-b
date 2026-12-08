@@ -49,6 +49,15 @@ field; no review text; association is not causation.
 supplied extract. The 160 duplicate `review_id` values reported in the brief cannot be confirmed on
 the truncated extract and are therefore left for re-checking rather than deleted.
 
+**Data dictionaries applied.** Both dictionaries were read field by field. Three definitions changed
+how the data is handled: (i) `price` is documented as "Listing price (in each country's currency)",
+which confirms the within-city-only rule; (ii) `review_scores_rating` is the **0–100 overall**
+rating while the six sub-scores are **0–10**, so they are never pooled; (iii) `host_response_rate`
+and `host_acceptance_rate` are documented as percentages but are stored as **proportions in [0, 1]**
+(observed values 0, 0.5, 0.67, 1.0) — rank tests are unaffected, but the report never describes them
+as 0–100%. The dictionaries also confirm that **no review-count field exists** in `Listings.csv`,
+which is why the truncated Reviews file blocks H3 completely rather than partially.
+
 **Preparation decisions (full detail in `cleaning_log.md`).**
 - `price` is already an integer in local currency — no text parsing required.
 - 113 non-positive prices removed; 279,599 listings retained.

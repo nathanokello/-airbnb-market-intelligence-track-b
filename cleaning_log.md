@@ -15,8 +15,26 @@ Rule: raw files are never modified. All work happens on copies in `data/processe
 |---|---|---|---|---|
 | `Listings.csv` | 279,712 | **279,712** | 33 | ✅ matches brief |
 | `Reviews.csv` | 5,373,143 | **1,048,575** | 4 | ❌ **TRUNCATED — re-obtain** |
-| `Listings_data_dictionary.csv` | 33 | 33 | 2 | ✅ |
-| `Reviews_data_dictionary.csv` | 4 | 4 | 2 | ✅ |
+| `Listings_data_dictionary.csv` | 33 | 33 | 2 | ✅ read and applied |
+| `Reviews_data_dictionary.csv` | 4 | 4 | 2 | ✅ read and applied |
+
+> **Filename note:** the brief lists the dictionaries as `Listings_data_dictionary(1).csv` and
+> `Reviews_data_dictionary(1).csv`; the supplied files carry the same content without the `(1)`
+> suffix. Contents verified identical in structure (Field, Description).
+
+### 1.0 What the data dictionaries confirm
+
+| Field | Dictionary definition | Effect on the analysis |
+|---|---|---|
+| `price` | "Listing price (in each country's currency)" | **Confirms** local-currency pricing → within-city analysis only, no FX conversion |
+| `review_scores_rating` | "Listing's overall rating (out of 100)" | H4 tests the 0–100 overall rating (not the 0–10 sub-scores) |
+| `review_scores_*` (6 sub-scores) | "... (out of 10)" | Different scale — never pooled with the overall rating |
+| `host_response_rate` | "Percentage of times the Host responds" | Stored as a **proportion in [0,1]** (values 0, 0.5, 0.67, 1.0), not 0–100 — rank tests are unaffected, but the report must not describe these as "0–100%" |
+| `host_acceptance_rate` | "Percentage of times the Host accepts a booking request" | Same proportion encoding |
+| `amenities` | "Amenities the Listing includes" | JSON-style string array — usable as a feature, not used in the current hypotheses |
+| `host_since` | "Date the Host joined Airbnb" | String date, not datetime; not used in current tests |
+| `district` | "District the Listing is in" | Only **5 distinct values** and 86.8% missing → not a usable analytical field |
+| — | *(no field exists)* | There is **no `number_of_reviews` column** → review activity can only come from `Reviews.csv`, which is why the truncation blocks H3 entirely |
 
 ### 1.1 Reviews truncation (data-quality flag)
 - Actual row count is **1,048,575 = 2²⁰ − 1**, the classic signature of a file split at
