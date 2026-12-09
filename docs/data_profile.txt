@@ -42,11 +42,7 @@ DTYPES:
   'review_scores_value'                         float64    nulls=   91,785  distinct=        9
   'instant_bookable'                            str        nulls=        0  distinct=        2
 
-SAMPLE (3 rows):
-   listing_id                                            name   host_id  host_since                 host_location host_response_time  host_response_rate  host_acceptance_rate host_is_superhost  host_total_listings_count host_has_profile_pic host_identity_verified      neighbourhood district   city  latitude  longitude     property_type     room_type  accommodates  bedrooms                                                                                              amenities  price  minimum_nights  maximum_nights  review_scores_rating  review_scores_accuracy  review_scores_cleanliness  review_scores_checkin  review_scores_communication  review_scores_location  review_scores_value instant_bookable
-0      281420  Beautiful Flat in le Village Montmartre, Paris   1466919   12/3/2011  Paris, Ile-de-France, France                NaN                 NaN                   NaN                 f                        1.0                    t                      f  Buttes-Montmartre      NaN  Paris  48.88668    2.33343  Entire apartment  Entire place             2       1.0                                    ["Heating", "Kitchen", "Washer", "Wifi", "Long term stays allowed"]     53               2            1125                 100.0                    10.0                       10.0                   10.0                         10.0                    10.0                 10.0                f
-1     3705183                 39 mÃ‚Â² Paris (Sacre CÃ…â€œur)  10328771  11/29/2013  Paris, Ile-de-France, France                NaN                 NaN                   NaN                 f                        1.0                    t                      t  Buttes-Montmartre      NaN  Paris  48.88617    2.34515  Entire apartment  Entire place             2       1.0  ["Shampoo", "Heating", "Kitchen", "Essentials", "Washer", "Dryer", "Wifi", "Long term stays allowed"]    120               2            1125                 100.0                    10.0                       10.0                   10.0                         10.0                    10.0                 10.0                f
-2     4082273             Lovely apartment with Terrace, 60m2  19252768   7/31/2014  Paris, Ile-de-France, France                NaN                 NaN                   NaN                 f                        1.0                    t                      f             Elysee      NaN  Paris  48.88112    2.31712  Entire apartment  Entire place             2       1.0                              ["Heating", "TV", "Kitchen", "Washer", "Wifi", "Long term stays allowed"]     89               2            1125                 100.0                    10.0                       10.0                   10.0                         10.0                    10.0                 10.0                f
+SAMPLE ROWS: withheld on purpose. Raw rows contain host identifiers, reviewer identifiers and free-text listing names, which are not published in this project.
 
 
 ################################################################################
@@ -58,17 +54,13 @@ DTYPES:
   'Field'                                       str        nulls=        0  distinct=       33
   'Description'                                 str        nulls=        0  distinct=       33
 
-SAMPLE (3 rows):
-        Field   Description
-0  listing_id    Listing ID
-1        name  Listing Name
-2     host_id       Host ID
+SAMPLE ROWS: withheld on purpose. Raw rows contain host identifiers, reviewer identifiers and free-text listing names, which are not published in this project.
 
 
 ################################################################################
-FILE: Reviews.csv  (40.10 MB)
+FILE: Reviews.csv  (255.82 MB)
 ################################################################################
-SHAPE: 1,048,575 rows x 4 cols
+SHAPE: 5,373,143 rows x 4 cols
 
 COLUMNS:
   'listing_id'                                  BIGINT
@@ -76,11 +68,7 @@ COLUMNS:
   'date'                                        DATE
   'reviewer_id'                                 BIGINT
 
-SAMPLE (3 rows):
-   listing_id  review_id       date  reviewer_id
-0       11798  330265172 2018-09-30     11863072
-1       15383  330103585 2018-09-30     39147453
-2       16455  329985788 2018-09-30      1125378
+SAMPLE ROWS: withheld on purpose. Raw rows contain host identifiers, reviewer identifiers and free-text listing names, which are not published in this project.
 
 
 ################################################################################
@@ -92,9 +80,5 @@ COLUMNS:
   'Field'                                       VARCHAR
   'Description'                                 VARCHAR
 
-SAMPLE (3 rows):
-        Field  Description
-0  listing_id   Listing ID
-1   review_id    Review ID
-2        date  Review date
+SAMPLE ROWS: withheld on purpose. Raw rows contain host identifiers, reviewer identifiers and free-text listing names, which are not published in this project.
 

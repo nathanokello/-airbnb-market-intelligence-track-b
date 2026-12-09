@@ -8044,7 +8044,10 @@ file is used for all analysis below; the truncated copy is retained locally for 
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"listing_id unique (no duplicate PK): </span><span class="si">{</span><span class="n">listings</span><span class="p">[</span><span class="s1">'listing_id'</span><span class="p">]</span><span class="o">.</span><span class="n">is_unique</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Cities represented: </span><span class="si">{</span><span class="n">listings</span><span class="p">[</span><span class="s1">'city'</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Room types: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">listings</span><span class="p">[</span><span class="s1">'room_type'</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">())</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="n">display</span><span class="p">(</span><span class="n">listings</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="c1"># Privacy: raw rows carry host identifiers, reviewer identifiers and free-text listing names,</span>
+<span class="c1"># so only non-identifying columns are shown.</span>
+<span class="n">display</span><span class="p">(</span><span class="n">listings</span><span class="p">[[</span><span class="s1">'listing_id'</span><span class="p">,</span> <span class="s1">'city'</span><span class="p">,</span> <span class="s1">'room_type'</span><span class="p">,</span> <span class="s1">'property_type'</span><span class="p">,</span>
+                  <span class="s1">'accommodates'</span><span class="p">,</span> <span class="s1">'bedrooms'</span><span class="p">,</span> <span class="s1">'price'</span><span class="p">,</span> <span class="s1">'review_scores_rating'</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -8086,104 +8089,51 @@ Room types: ['Entire place', 'Hotel room', 'Private room', 'Shared room']
 <tr style="text-align: right;">
 <th></th>
 <th>listing_id</th>
-<th>name</th>
-<th>host_id</th>
-<th>host_since</th>
-<th>host_location</th>
-<th>host_response_time</th>
-<th>host_response_rate</th>
-<th>host_acceptance_rate</th>
-<th>host_is_superhost</th>
-<th>host_total_listings_count</th>
-<th>...</th>
-<th>minimum_nights</th>
-<th>maximum_nights</th>
+<th>city</th>
+<th>room_type</th>
+<th>property_type</th>
+<th>accommodates</th>
+<th>bedrooms</th>
+<th>price</th>
 <th>review_scores_rating</th>
-<th>review_scores_accuracy</th>
-<th>review_scores_cleanliness</th>
-<th>review_scores_checkin</th>
-<th>review_scores_communication</th>
-<th>review_scores_location</th>
-<th>review_scores_value</th>
-<th>instant_bookable</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <th>0</th>
 <td>281420</td>
-<td>Beautiful Flat in le Village Montmartre, Paris</td>
-<td>1466919</td>
-<td>12/3/2011</td>
-<td>Paris, Ile-de-France, France</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>f</td>
-<td>1.0</td>
-<td>...</td>
+<td>Paris</td>
+<td>Entire place</td>
+<td>Entire apartment</td>
 <td>2</td>
-<td>1125</td>
+<td>1.0</td>
+<td>53</td>
 <td>100.0</td>
-<td>10.0</td>
-<td>10.0</td>
-<td>10.0</td>
-<td>10.0</td>
-<td>10.0</td>
-<td>10.0</td>
-<td>f</td>
 </tr>
 <tr>
 <th>1</th>
 <td>3705183</td>
-<td>39 mÃ‚Â² Paris (Sacre CÃ…â€œur)</td>
-<td>10328771</td>
-<td>11/29/2013</td>
-<td>Paris, Ile-de-France, France</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>f</td>
-<td>1.0</td>
-<td>...</td>
+<td>Paris</td>
+<td>Entire place</td>
+<td>Entire apartment</td>
 <td>2</td>
-<td>1125</td>
+<td>1.0</td>
+<td>120</td>
 <td>100.0</td>
-<td>10.0</td>
-<td>10.0</td>
-<td>10.0</td>
-<td>10.0</td>
-<td>10.0</td>
-<td>10.0</td>
-<td>f</td>
 </tr>
 <tr>
 <th>2</th>
 <td>4082273</td>
-<td>Lovely apartment with Terrace, 60m2</td>
-<td>19252768</td>
-<td>7/31/2014</td>
-<td>Paris, Ile-de-France, France</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>f</td>
-<td>1.0</td>
-<td>...</td>
+<td>Paris</td>
+<td>Entire place</td>
+<td>Entire apartment</td>
 <td>2</td>
-<td>1125</td>
+<td>1.0</td>
+<td>89</td>
 <td>100.0</td>
-<td>10.0</td>
-<td>10.0</td>
-<td>10.0</td>
-<td>10.0</td>
-<td>10.0</td>
-<td>10.0</td>
-<td>f</td>
 </tr>
 </tbody>
 </table>
-<p>3 rows × 33 columns</p>
 </div>
 </div>
 </div>
@@ -8605,6 +8555,7 @@ Orphan reviews (listing_id not in Listings): 0
 <span class="s1">    SELECT review_id, COUNT(*) AS n, COUNT(DISTINCT listing_id) AS distinct_listings,</span>
 <span class="s1">           COUNT(DISTINCT reviewer_id) AS distinct_reviewers, COUNT(DISTINCT date) AS distinct_dates</span>
 <span class="s1">    FROM read_csv_auto('</span><span class="si">{</span><span class="n">p_rev</span><span class="si">}</span><span class="s1">') GROUP BY review_id HAVING COUNT(*) &gt; 1</span>
+<span class="s1">ORDER BY review_id</span>
 <span class="s1">'''</span><span class="p">)</span><span class="o">.</span><span class="n">df</span><span class="p">()</span>
 
 <span class="n">dup_pairs</span> <span class="o">=</span> <span class="n">con</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="sa">f</span><span class="s1">'''</span>
@@ -8684,7 +8635,7 @@ pairs that also share a date      : 160
 <tbody>
 <tr>
 <th>0</th>
-<td>554917096</td>
+<td>200088015</td>
 <td>2</td>
 <td>2</td>
 <td>1</td>
@@ -8692,7 +8643,7 @@ pairs that also share a date      : 160
 </tr>
 <tr>
 <th>1</th>
-<td>330884408</td>
+<td>205182329</td>
 <td>2</td>
 <td>2</td>
 <td>1</td>
@@ -8700,7 +8651,7 @@ pairs that also share a date      : 160
 </tr>
 <tr>
 <th>2</th>
-<td>331068452</td>
+<td>223954194</td>
 <td>2</td>
 <td>2</td>
 <td>1</td>
@@ -8708,7 +8659,7 @@ pairs that also share a date      : 160
 </tr>
 <tr>
 <th>3</th>
-<td>436153856</td>
+<td>256197483</td>
 <td>2</td>
 <td>2</td>
 <td>1</td>
@@ -8716,7 +8667,7 @@ pairs that also share a date      : 160
 </tr>
 <tr>
 <th>4</th>
-<td>557112442</td>
+<td>256940062</td>
 <td>2</td>
 <td>2</td>
 <td>1</td>
@@ -8724,7 +8675,7 @@ pairs that also share a date      : 160
 </tr>
 <tr>
 <th>5</th>
-<td>503536011</td>
+<td>267670224</td>
 <td>2</td>
 <td>2</td>
 <td>1</td>
@@ -8732,7 +8683,7 @@ pairs that also share a date      : 160
 </tr>
 <tr>
 <th>6</th>
-<td>545322016</td>
+<td>268584240</td>
 <td>2</td>
 <td>2</td>
 <td>1</td>
@@ -8740,7 +8691,7 @@ pairs that also share a date      : 160
 </tr>
 <tr>
 <th>7</th>
-<td>442312418</td>
+<td>273473836</td>
 <td>2</td>
 <td>2</td>
 <td>1</td>
@@ -8748,7 +8699,7 @@ pairs that also share a date      : 160
 </tr>
 <tr>
 <th>8</th>
-<td>543747815</td>
+<td>275984980</td>
 <td>2</td>
 <td>2</td>
 <td>1</td>
@@ -8756,7 +8707,7 @@ pairs that also share a date      : 160
 </tr>
 <tr>
 <th>9</th>
-<td>529904103</td>
+<td>280843268</td>
 <td>2</td>
 <td>2</td>
 <td>1</td>
@@ -11443,8 +11394,8 @@ mechanically entangled because a rating <em>is</em> an aggregate of reviews.</p>
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="9-%C2%B7-Reproducibility">9 · Reproducibility<a class="anchor-link" href="#9-%C2%B7-Reproducibility">¶</a></h2><p><strong>Validation.</strong> <code>scripts/01_validate.py</code> re-derives every headline number with an independent tool
 (DuckDB rather than pandas) and recomputes all exported H1/H2 statistics from the raw file,
-asserting they match the saved tables. It fails loudly on the known Reviews gap rather than
-passing silently.</p>
+asserting they match the saved tables. It also asserts the review row count against the brief, so
+an incomplete Reviews.csv fails the validation run instead of passing silently.</p>
 <p><strong>Deliverable status</strong> is tracked in <code>docs/success_criteria.md</code>; cleaning decisions in
 <code>cleaning_log.md</code>; data quality in <code>docs/data_quality_summary.md</code>; the written report in
 <code>reports/analytical_report.md</code>.</p>
@@ -11488,7 +11439,13 @@ Outputs written to:
   outputs\figures\fig07_review_activity.png
   outputs\figures\fig08_host_response_vs_rating.png
   outputs\figures\fig_missingness.png
-  outputs\tables\city_market_profile.csv
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>  outputs\tables\city_market_profile.csv
   outputs\tables\duplicate_review_ids.csv
   outputs\tables\h1_all_cities.csv
   outputs\tables\h1_focal_cities.csv

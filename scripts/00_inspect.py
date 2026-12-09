@@ -4,9 +4,15 @@ Usage:
     .venv\\Scripts\\python.exe scripts\\00_inspect.py
 
 Reads every CSV in data/raw/ and writes a plain-text profile to
-docs/data_profile.txt: shape, dtypes, nulls, distinct counts and samples.
+docs/data_profile.txt: shape, dtypes, nulls and distinct counts.
 Reviews.csv (5.4M rows) is profiled with DuckDB so it never loads fully
 into memory.
+
+Privacy: no sample rows are written. Raw rows in these files carry host
+identifiers (host_id, host_since, host_location), reviewer identifiers
+(reviewer_id, review_id) and free-text listing names, none of which are
+needed for a schema profile and none of which belong in a published
+artefact. Only aggregate structure is profiled.
 """
 from __future__ import annotations
 
@@ -22,6 +28,11 @@ OUT = ROOT / "docs" / "data_profile.txt"
 
 LARGE_ROW_THRESHOLD = 1_000_000
 
+PRIVACY_NOTE = (
+    "SAMPLE ROWS: withheld on purpose. Raw rows contain host identifiers, reviewer "
+    "identifiers and free-text listing names, which are not published in this project."
+)
+
 
 def null_counts(df: pd.DataFrame) -> pd.Series:
     return df.isna().sum().sort_values(ascending=False)
@@ -34,8 +45,8 @@ def profile_pandas(path: Path, lines: list[str]) -> None:
     for col in df.columns:
         lines.append(f"  {col!r:45} {str(df[col].dtype):10} "
                      f"nulls={df[col].isna().sum():>9,}  distinct={df[col].nunique(dropna=True):>9,}")
-    lines.append("\nSAMPLE (3 rows):")
-    lines.append(df.head(3).to_string())
+    lines.append("")
+    lines.append(PRIVACY_NOTE)
     lines.append("")
 
 
@@ -48,8 +59,8 @@ def profile_duckdb(path: Path, lines: list[str]) -> None:
     lines.append("COLUMNS:")
     for _, r in cols.iterrows():
         lines.append(f"  {r['column_name']!r:45} {r['column_type']}")
-    lines.append("\nSAMPLE (3 rows):")
-    lines.append(con.execute(f"SELECT * FROM {rel} LIMIT 3", [str(path)]).df().to_string())
+    lines.append("")
+    lines.append(PRIVACY_NOTE)
     lines.append("")
 
 
