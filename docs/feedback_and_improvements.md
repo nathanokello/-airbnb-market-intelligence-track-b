@@ -17,7 +17,7 @@ This log records two kinds of entry:
 | **Trigger** | Feedback source: the Track B brief — *"Develop at least three hypotheses."* Self-audit against the brief on 2026-12-08 revealed that with the Reviews file truncated, only **H1 and H2 were tested** (H3 deferred), i.e. two of the three required. |
 | **Issue** | Non-compliant: a submission with two completed hypothesis tests risks failing the "at least 3" criterion regardless of the quality of the work. |
 | **Action** | Added two further hypotheses testable entirely from `Listings.csv`: **H4** (do listing-level review scores differ across room types within a city? Kruskal–Wallis + Dunn) and **H5** (are host response/acceptance indicators associated with review scores? Spearman). |
-| **Outcome** | **Four hypotheses now fully tested** (H1, H2, H4, H5) plus one documented deferral (H3). H4 additionally produced the strongest teaching result in the project: significant in all 10 cities yet practically negligible (ε² ≤ 0.02, ~1 rating point). H5 surfaced a clean null finding on host acceptance rate (ρ −0.07 to +0.08). |
+| **Outcome** | **Four hypotheses now fully tested** (H1, H2, H4, H5) plus one documented deferral (H3). H4 additionally produced the strongest teaching result in the project: significant in all 10 cities yet practically negligible (ε² ≤ 0.02, ~1 rating point). H5 surfaced a clean null finding on host acceptance rate (ρ −0.07 to +0.08). **Later closed: see F-03** — H3 is now tested on the complete Reviews extract and the H4 effect-size bound is restated as ε² ≤ 0.023. |
 | **Evidence** | Notebook §5 (H4, H5); `outputs/tables/h4_review_scores_by_room_type.csv`, `h5_host_indicators_vs_rating.csv`; report §4 and §6. |
 
 ---

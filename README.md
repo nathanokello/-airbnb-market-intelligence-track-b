@@ -38,7 +38,9 @@ individual city markets.
 - **Supporting 1:** Are bedrooms / accommodation capacity associated with advertised price?
 - **Supporting 2:** Do listing-level review scores differ across room types within a city?
 - **Supporting 3:** Are host response / acceptance indicators associated with review scores?
-- **Deferred:** Is review activity associated with review scores? (requires the complete Reviews file)
+- **Supporting 4:** Is review activity associated with review scores? — Yes, **weakly and negatively**:
+  pooled Spearman ρ = −0.205, per-city ρ from −0.032 to −0.279 (n = 188,306 rated listings that
+  have at least one review).
 
 Hypotheses (H0/H1), tests and effect sizes are documented in the notebook and report.
 

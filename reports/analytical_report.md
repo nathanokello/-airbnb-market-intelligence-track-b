@@ -5,7 +5,7 @@
 **Author:** Nathan Okello
 **Repository:** https://github.com/nathanokello/-airbnb-market-intelligence-track-b
 **Date:** 2026-12-09
-**Data:** Airbnb Listings (279,712 records) and Reviews (truncated extract: 1,048,575 of 5,373,143 records)
+**Data:** Airbnb Listings (279,712 records) and Reviews (complete extract: 5,373,143 records)
 **Tools:** Python 3.14, pandas, NumPy, SciPy, DuckDB, Matplotlib, Seaborn, statsmodels, scikit-posthocs
 
 ---
@@ -46,9 +46,11 @@ field; no review text; association is not causation.
 | `Reviews_data_dictionary.csv` | 4 | 2 | Field definitions |
 
 **Key integrity results.** `listing_id` is a clean primary key (0 duplicates). Every
-`Reviews.listing_id` matches a listing (0 orphans). `(listing_id, review_id)` is unique in the
-supplied extract. The 160 duplicate `review_id` values reported in the brief cannot be confirmed on
-the truncated extract and are therefore left for re-checking rather than deleted.
+`Reviews.listing_id` matches a listing (0 orphans). `(listing_id, review_id)` is unique across all
+5,373,143 rows. The 160 duplicate `review_id` values reported in the brief are **confirmed on the
+complete extract** (320 rows involved): every repeated id sits on a *different* listing, so these
+are identifier collisions between distinct reviews rather than duplicated records — all rows are
+retained, and none was deleted.
 
 **Data dictionaries applied.** Both dictionaries were read field by field. Three definitions changed
 how the data is handled: (i) `price` is documented as "Listing price (in each country's currency)",
@@ -57,7 +59,8 @@ rating while the six sub-scores are **0–10**, so they are never pooled; (iii) 
 and `host_acceptance_rate` are documented as percentages but are stored as **proportions in [0, 1]**
 (observed values 0, 0.5, 0.67, 1.0) — rank tests are unaffected, but the report never describes them
 as 0–100%. The dictionaries also confirm that **no review-count field exists** in `Listings.csv`,
-which is why the truncated Reviews file blocks H3 completely rather than partially.
+which is why review activity can only come from `Reviews.csv` and why the complete file was
+essential for H3 (see the truncation note below).
 
 **Preparation decisions (full detail in `cleaning_log.md`).**
 - `price` is already an integer in local currency — no text parsing required.
@@ -292,7 +295,7 @@ detectably affect ratings in this extract.
 | **H2** capacity vs price | Pairwise deletion on `bedrooms` removes 10.5% of listings and those are likely smaller properties, which may inflate the association. ρ measures monotonic association only, not the size of a price change per extra bedroom. Capacity is itself bundled with location and property type. |
 | **H4** rating by room type | Only 67.3% of listings have a rating, and unrated listings are not a random subset (typically newer or inactive), so the result describes **rated listings only**. Ratings are also the platform's aggregate and may be censored near 100, which compresses differences. |
 | **H5** host indicators vs rating | `host_response_rate` is missing for 46% of listings and `host_acceptance_rate` for 40%, so each city keeps only ~25–55% of listings (e.g. Hong Kong n = 3,174). Response rate is a coarse, self-reported platform estimate, and a host with many listings is repeated across listings, so observations are not fully independent. |
-| **H3** (deferred) | Cannot be tested on the supplied extract: only 11.7% of listings have any review record, and the truncation is biased toward older listings. |
+| **H3** review activity vs review score | Tested on the complete extract (188,306 rated listings with reviews). A listing's rating is an aggregate of its own reviews, so the two variables are structurally linked; how much of the observed association that aggregation explains was **not tested** here. Review counts also depend on listing age and market, so the association is not a satisfaction measure. |
 
 ### Sensitivity to extreme prices
 
@@ -335,8 +338,10 @@ All figures are in `outputs/figures/` at 300 dpi and are embedded in the noteboo
   and may bias score and host-indicator results.
 - **Unequal city sizes.** Hong Kong (7,087) has far less power than Paris (64,628); small-market
   effects are less precise.
-- **Duplicate review IDs.** 160 reported; unverifiable on the truncated extract. They are documented
-  and not blindly deleted.
+- **Duplicate review IDs.** 160 repeated ids (320 rows) confirmed on the complete extract; each
+  repeated id sits on a **different listing** and the `(listing_id, review_id)` pair is unique, so
+  they are identifier collisions rather than duplicated records. All rows are retained and flagged;
+  nothing was deleted.
 - **Uneven review activity.** Review counts depend on listing age and market; they are not a
   satisfaction measure.
 - **Missing district data.** Neighbourhood-level conclusions are not defensible on this extract.

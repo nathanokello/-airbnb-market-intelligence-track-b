@@ -109,7 +109,7 @@ is within-city. No raw cross-currency comparison is made.**
 ## 7. Validation evidence
 
 - Listing counts reconciled between pandas and DuckDB (279,712).
-- Review counts reconciled between DuckDB and file line count (1,048,575).
+- Review counts reconciled between DuckDB and file line count (5,373,143).
 - Referential integrity verified with an anti-join (0 orphan reviews).
 - Extreme-price sensitivity check re-runs H1/H2 with flagged rows removed; effect sizes and
   Spearman correlations are materially unchanged (see `outputs/tables/sensitivity_extremes.csv`).
