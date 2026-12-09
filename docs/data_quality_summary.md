@@ -12,26 +12,31 @@
 | File | Expected rows | Actual rows | Cols | Verdict |
 |---|---:|---:|---:|---|
 | `Listings.csv` | 279,712 | **279,712** | 33 | ✅ matches brief |
-| `Reviews.csv` | 5,373,143 | **1,048,575** | 4 | ❌ **truncated (~19.5%)** |
+| `Reviews.csv` | 5,373,143 | **5,373,143** | 4 | ✅ complete (see below) |
 | `Listings_data_dictionary.csv` | 33 | 33 | 2 | ✅ |
 | `Reviews_data_dictionary.csv` | 4 | 4 | 2 | ✅ |
 
-### Reviews truncation
-`1,048,575 = 2²⁰ − 1` — the exact signature of a file split at the 1,048,576-line boundary.
-Dates run 2009-06-30 → 2021-02-13. The file is **sorted by `listing_id` ascending** and was cut off
-at the end of that sort, which creates a **selection bias**, not merely a smaller sample:
+### Reviews truncation — found, diagnosed and resolved
 
-| `listing_id` band | Listings | With reviews in extract | Coverage |
+The first copy of `Reviews.csv` supplied to the project contained **1,048,575 rows (= 2²⁰ − 1)**,
+the exact signature of a file cut at the 1,048,576-line boundary. It was **sorted by `listing_id`
+ascending** and cut at the end of that sort, so the loss was **systematic, not random**:
+
+| `listing_id` band | Listings | Coverage in the truncated copy | Coverage in the complete file |
 |---|---:|---:|---:|
-| < 1M | 6,291 | 1,523 | 24.2% |
-| 1M – 10M | 44,478 | 10,090 | 22.7% |
-| ≥ 10M | 228,943 | 21,124 | **9.2%** |
+| < 1M | 6,291 | 24.2% | 90.0% |
+| 1M – 10M | 44,478 | 22.7% | 78.3% |
+| ≥ 10M | 228,943 | **9.2%** | 66.9% |
 
-Only **32,737 of 279,712 listings (11.7%)** have any review record, and **123,906 listings are never
-covered**. Because `listing_id` broadly increases with listing age, the extract over-represents
-older listings. **Any review-count metric on this extract is biased**; review analysis is deferred
-until the complete 5.37M-row file is supplied. Listing-level review scores (`review_scores_*`) come
-from `Listings.csv` and are unaffected.
+Only 32,737 of 279,712 listings (11.7%) had any review record, and 123,906 listings were never
+covered — the extract over-represented older listings, so review-activity conclusions would have
+been biased.
+
+**Resolution:** the complete file was recovered from the original `Airbnb+Data` archive and
+re-verified from its installed path — 5,373,143 rows, 5,372,983 distinct `review_id` values,
+160 duplicated `review_id` values (320 rows) with **0** duplicated `(listing_id, review_id)` pairs,
+**0** orphan reviews, dates 2008-11-16 → 2021-03-01. The truncated copy is retained locally in
+`local_archive/` for the audit trail and is not used for analysis or published.
 
 ---
 
@@ -41,10 +46,10 @@ from `Listings.csv` and are unaffected.
 |---|---|---|---|
 | `listing_id` unique | pandas `is_unique` | True (279,712 distinct) | ✅ |
 | Listings count | pandas vs DuckDB `COUNT(*)` | 279,712 = 279,712 | ✅ |
-| Reviews count | DuckDB vs file line count | 1,048,575 = 1,048,575 | ✅ (but truncated) |
+| Reviews count | DuckDB vs file line count | 5,373,143 = 5,373,143 | ✅ |
 | Orphan reviews | DuckDB anti-join | 0 | ✅ |
-| (`listing_id`,`review_id`) unique | DuckDB | 0 duplicate pairs | ✅ (partial extract) |
-| Duplicate `review_id` | DuckDB `GROUP BY` | 0 in extract; brief reports 160 in full file | ⚠️ pending |
+| (`listing_id`,`review_id`) unique | DuckDB | 0 duplicate pairs | ✅ |
+| Duplicate `review_id` | DuckDB `GROUP BY` | 160 ids / 320 rows — each repeated id on a **different listing**; genuine distinct reviews, not duplicate records. **All rows retained, none deleted** | ✅ |
 
 ---
 
@@ -111,9 +116,26 @@ is within-city. No raw cross-currency comparison is made.**
 
 ---
 
-## 8. Open items before submission
+## 8. Review activity — complete extract
 
-1. **Obtain the full `Reviews.csv` (5,373,143 rows)** and re-run the review-activity cells.
-2. Confirm the **160 duplicate `review_id`** values and document treatment (investigate, do not
-   blindly delete — the `(listing_id, review_id)` pair is the unique key).
-3. Recompute listings-with-no-reviews and review-count/scores hypothesis (H3) on the full file.
+| Metric | Value |
+|---|---|
+| Review rows | 5,373,143 |
+| Date range | 2008-11-16 → 2021-03-01 |
+| Peak month | October 2019 (168,432 reviews) |
+| Listings with ≥1 review | 193,556 of 279,712 (69.2%) |
+| Listings with no reviews | 86,156 (30.8%) |
+| Mean reviews per reviewed listing | 27.8 |
+| Median | 9 |
+| Maximum | 1,434 |
+
+## 9. Status
+
+All items previously open are now closed:
+
+1. ✅ **Complete `Reviews.csv` (5,373,143 rows)** installed and verified — review-activity analysis
+   and H3 executed on the full extract.
+2. ✅ **The 160 duplicate `review_id` values** investigated: each repeated id sits on a *different*
+   listing and the `(listing_id, review_id)` pair is unique, so they are genuine distinct reviews
+   sharing an identifier. All rows retained; none deleted; treatment documented.
+3. ✅ Listings-with-no-reviews and the review-activity/score hypothesis recomputed on the full file.

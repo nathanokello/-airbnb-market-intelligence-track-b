@@ -32,6 +32,8 @@ Thumbs.db
 # Personal presentation materials and social-media drafts: useful for me, irrelevant to a reviewer.
 presentation/
 docs/social_posts.md
+# Superseded data copies retained for the audit trail (e.g. the truncated Reviews extract).
+local_archive/
 
 # --- Secrets ---
 .env

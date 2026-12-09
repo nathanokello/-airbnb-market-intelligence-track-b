@@ -70,12 +70,24 @@ This log records two kinds of entry:
 
 ---
 
+## F-03 · A truncated input caught, diagnosed and fixed before it reached the report
+
+| | |
+|---|---|
+| **Trigger** | Feedback source: the supplied `Reviews.csv` contained 1,048,575 rows against the brief's 5,373,143 — discovered during the key-integrity check on 2026-12-08. |
+| **Issue** | The extract was **not a random sample**: the file was sorted by `listing_id` ascending and cut at the end of that sort, so coverage ran 24.2% / 22.7% / **9.2%** across `listing_id` bands and 123,906 listings were never covered. Only 11.7% of listings had any review record, so review-activity conclusions would have been biased toward older listings. The brief's "160 duplicate `review_id`" check was also impossible on this file (it showed 0). |
+| **Action** | (1) Declined to report any review-activity metric and deferred the affected hypothesis rather than publishing a biased result. (2) Proved the *direction* of the bias by comparing coverage across `listing_id` bands, which is what turned "the file is smaller" into "the sample is systematically biased". (3) Located the complete file in the original uploaded archive, installed it and re-verified every documented figure from its installed path: 5,373,143 rows, 5,372,983 distinct `review_id` values, 160 duplicated ids / 320 rows, 0 duplicated `(listing_id, review_id)` pairs, 0 orphan reviews. (4) Investigated the duplicates (each repeated id sits on a *different* listing → genuine distinct reviews, all rows retained, none deleted) and re-ran the full analysis on the complete data. |
+| **Outcome** | H3 moved from deferred to tested (weak negative ρ ≈ −0.21 pooled, with the aggregation-entanglement caveat made explicit). Two success criteria that were open are now closed (13/13), the duplicate-review-ID question is answered, and the EDA covers review activity on the full extract. The audit trail for the truncation is preserved in `cleaning_log.md` §1.1 with the superseded copy kept locally and unpublished. |
+| **Evidence** | `cleaning_log.md` §1.1 and §2.1; `outputs/tables/h3_review_activity_vs_score.csv`, `duplicate_review_ids.csv`; report §2, §6, §8. |
+
+---
+
 ## Open item carried forward
 
 | # | Issue | Status | Action required |
 |---|---|---|---|
-| O-01 | `Reviews.csv` truncated to 1,048,575 of 5,373,143 rows, non-randomly | **Open** | Obtain the complete file, re-run the review cells (they auto-detect completeness), then complete H3 and verify the 160 duplicate `review_id` values |
-| O-02 | `listing_id`-based coverage bias in the current extract | Documented | Resolved automatically by O-01 |
+| O-01 | ~~`Reviews.csv` truncated to 1,048,575 rows~~ | **✅ Closed (F-03)** | Complete file recovered, verified and now in use |
+| O-02 | ~~`listing_id`-based coverage bias in the extract~~ | **✅ Closed (F-03)** | Resolved by using the complete extract |
 
 ---
 

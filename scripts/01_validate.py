@@ -86,7 +86,22 @@ def main() -> int:
         check(f"H2 reproduces for {row['city']} / {row['variable']}", ok,
               f"rho={rho:.3f} (table {row['rho']})")
 
-    # --- 4. Deliverables present -------------------------------------------
+    # --- 5. Reviews integrity ------------------------------------------------
+    rev_rows = con.execute(f"SELECT COUNT(*) FROM read_csv_auto('{R}')").fetchone()[0]
+    check("Reviews.csv row count matches the brief",
+          rev_rows == 5_373_143, f"supplied={rev_rows:,} expected=5,373,143")
+
+    dup_ids = con.execute(f'''
+        SELECT COUNT(*) FROM (SELECT review_id FROM read_csv_auto('{R}') GROUP BY 1 HAVING COUNT(*) > 1)
+    ''').fetchone()[0]
+    check("Duplicate review_id values match the brief (160)", dup_ids == 160, f"found={dup_ids}")
+
+    dup_pairs = con.execute(f'''
+        SELECT COUNT(*) FROM (SELECT listing_id, review_id FROM read_csv_auto('{R}') GROUP BY 1,2 HAVING COUNT(*) > 1)
+    ''').fetchone()[0]
+    check("(listing_id, review_id) pair is unique", dup_pairs == 0, f"duplicate pairs={dup_pairs}")
+
+    # --- 6. Deliverables present ---------------------------------------------
     figs = sorted(FIG.glob("*.png"))
     check("At least 5 visualisations exported", len(figs) >= 5, f"{len(figs)} figures")
 
@@ -102,12 +117,6 @@ def main() -> int:
     ]
     missing = [d for d in required_docs if not (ROOT / d).exists()]
     check("All required documentation present", not missing, f"missing={missing or 'none'}")
-
-    # --- 5. Known open item (reported, not a silent pass) ------------------
-    rev_rows = con.execute(f"SELECT COUNT(*) FROM read_csv_auto('{R}')").fetchone()[0]
-    check("Reviews.csv row count matches the brief",
-          rev_rows == 5_373_143,
-          f"supplied={rev_rows:,} expected=5,373,143 — OPEN ITEM: full file still required")
 
     passed = sum(1 for _, ok, _ in results if ok)
     print(f"\n{passed}/{len(results)} checks passed")
