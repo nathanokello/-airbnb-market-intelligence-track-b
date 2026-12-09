@@ -9363,7 +9363,8 @@ which room types differ.</li>
 Conventional reading: 0.01 small, 0.06 medium, 0.14 large.</li>
 <li><strong>Spearman ρ</strong> (H2, H3) measures monotonic association, robust to skew and outliers.
 |ρ| ≈ 0.1 small, 0.3 moderate, 0.5 strong.</li>
-<li>Extreme-price sensitivity is checked by re-running H1/H2 with flagged extremes removed.</li>
+<li>Extreme-price sensitivity is checked by re-running H1/H2 with flagged extremes removed,
+in <strong>all 10 cities</strong>.</li>
 </ul>
 </div>
 </div>
@@ -9965,14 +9966,24 @@ Dunn post-hoc — Cape Town (ZAR)
 <div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">spearman_rows</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">xcol</span><span class="p">):</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">rho_strength</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Effect-size band for Spearman rho, matching the labels used in h2_spearman.csv."""</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">a</span> <span class="o">&lt;</span> <span class="mf">0.3</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"small"</span>
+    <span class="k">if</span> <span class="n">a</span> <span class="o">&lt;</span> <span class="mf">0.5</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"moderate"</span>
+    <span class="k">return</span> <span class="s2">"strong"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">spearman_rows</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">xcol</span><span class="p">):</span>
     <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">city</span><span class="p">,</span> <span class="n">sub</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"city"</span><span class="p">):</span>
         <span class="n">s</span> <span class="o">=</span> <span class="n">sub</span><span class="p">[[</span><span class="n">xcol</span><span class="p">,</span> <span class="s2">"price"</span><span class="p">]]</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
         <span class="n">rho</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">spearmanr</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="n">xcol</span><span class="p">],</span> <span class="n">s</span><span class="p">[</span><span class="s2">"price"</span><span class="p">])</span>
         <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"city"</span><span class="p">:</span> <span class="n">city</span><span class="p">,</span> <span class="s2">"currency"</span><span class="p">:</span> <span class="n">CURRENCY</span><span class="p">[</span><span class="n">city</span><span class="p">],</span> <span class="s2">"variable"</span><span class="p">:</span> <span class="n">xcol</span><span class="p">,</span>
                     <span class="s2">"n"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="s2">"rho"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">rho</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"p_value"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">p</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
-                    <span class="s2">"effect"</span><span class="p">:</span> <span class="s2">"small"</span> <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">rho</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.3</span> <span class="k">else</span> <span class="p">(</span><span class="s2">"moderate"</span> <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">rho</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.5</span> <span class="k">else</span> <span class="s2">"strong"</span><span class="p">)})</span>
+                    <span class="s2">"effect"</span><span class="p">:</span> <span class="n">rho_strength</span><span class="p">(</span><span class="n">rho</span><span class="p">)})</span>
     <span class="k">return</span> <span class="n">out</span>
 
 <span class="n">h2</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">spearman_rows</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="s2">"accommodates"</span><span class="p">)</span> <span class="o">+</span> <span class="n">spearman_rows</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="s2">"bedrooms"</span><span class="p">))</span>
@@ -10867,7 +10878,10 @@ of listings and host indicators for ~54–60%, so pairwise n is reported per cit
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Sensitivity-check-%E2%80%94-do-extreme-prices-change-H1/H2?">Sensitivity check — do extreme prices change H1/H2?<a class="anchor-link" href="#Sensitivity-check-%E2%80%94-do-extreme-prices-change-H1/H2?">¶</a></h3>
+<h3 id="Sensitivity-check-%E2%80%94-do-extreme-prices-change-H1/H2?">Sensitivity check — do extreme prices change H1/H2?<a class="anchor-link" href="#Sensitivity-check-%E2%80%94-do-extreme-prices-change-H1/H2?">¶</a></h3><p>Re-run in <strong>all 10 cities</strong>, not only the focal three: every listing above the per-city
+<code>Q3 + 3·IQR</code> threshold is removed and the H1 Kruskal–Wallis ε² and the
+<code>accommodates</code> Spearman ρ are recomputed. Full-sample values are carried alongside the
+trimmed ones so that any change of effect-size band is visible rather than implied.</p>
 </div>
 </div>
 </div>
@@ -10881,17 +10895,41 @@ of listings and host indicators for ~54–60%, so pairwise n is reported per cit
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">df_trim</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="o">~</span><span class="n">df</span><span class="p">[</span><span class="s2">"is_extreme"</span><span class="p">]]</span>
 <span class="n">sens</span> <span class="o">=</span> <span class="p">[]</span>
-<span class="k">for</span> <span class="n">city</span> <span class="ow">in</span> <span class="n">FOCAL</span><span class="p">:</span>
+<span class="k">for</span> <span class="n">city</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"city"</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()):</span>
+    <span class="n">full</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"city"</span><span class="p">]</span> <span class="o">==</span> <span class="n">city</span><span class="p">]</span>
     <span class="n">sub</span> <span class="o">=</span> <span class="n">df_trim</span><span class="p">[</span><span class="n">df_trim</span><span class="p">[</span><span class="s2">"city"</span><span class="p">]</span> <span class="o">==</span> <span class="n">city</span><span class="p">]</span>
+    <span class="n">groups_full</span> <span class="o">=</span> <span class="p">[</span><span class="n">g</span><span class="p">[</span><span class="s2">"price"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">full</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"room_type"</span><span class="p">)</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">g</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">30</span><span class="p">]</span>
     <span class="n">groups</span> <span class="o">=</span> <span class="p">[</span><span class="n">g</span><span class="p">[</span><span class="s2">"price"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">sub</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"room_type"</span><span class="p">)</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">g</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">30</span><span class="p">]</span>
+    <span class="n">n_full</span><span class="p">,</span> <span class="n">k_full</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">len</span><span class="p">,</span> <span class="n">groups_full</span><span class="p">)),</span> <span class="nb">len</span><span class="p">(</span><span class="n">groups_full</span><span class="p">)</span>
+    <span class="n">n_trim</span><span class="p">,</span> <span class="n">k_trim</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">len</span><span class="p">,</span> <span class="n">groups</span><span class="p">)),</span> <span class="nb">len</span><span class="p">(</span><span class="n">groups</span><span class="p">)</span>
+    <span class="n">h_full</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">kruskal</span><span class="p">(</span><span class="o">*</span><span class="n">groups_full</span><span class="p">)</span>
     <span class="n">h</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">kruskal</span><span class="p">(</span><span class="o">*</span><span class="n">groups</span><span class="p">)</span>
+    <span class="n">e2_full</span> <span class="o">=</span> <span class="n">epsilon_squared</span><span class="p">(</span><span class="n">h_full</span><span class="p">,</span> <span class="n">n_full</span><span class="p">,</span> <span class="n">k_full</span><span class="p">)</span>
+    <span class="n">e2_trim</span> <span class="o">=</span> <span class="n">epsilon_squared</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">n_trim</span><span class="p">,</span> <span class="n">k_trim</span><span class="p">)</span>
+    <span class="n">rho_full</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">spearmanr</span><span class="p">(</span><span class="n">full</span><span class="p">[</span><span class="s2">"accommodates"</span><span class="p">],</span> <span class="n">full</span><span class="p">[</span><span class="s2">"price"</span><span class="p">])</span>
     <span class="n">rho</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">spearmanr</span><span class="p">(</span><span class="n">sub</span><span class="p">[</span><span class="s2">"accommodates"</span><span class="p">],</span> <span class="n">sub</span><span class="p">[</span><span class="s2">"price"</span><span class="p">])</span>
-    <span class="n">sens</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"city"</span><span class="p">:</span> <span class="n">city</span><span class="p">,</span> <span class="s2">"H_trimmed"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
-                 <span class="s2">"p_trimmed"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">p</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"eps2_trimmed"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">epsilon_squared</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">sub</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">groups</span><span class="p">)),</span> <span class="mi">4</span><span class="p">),</span>
-                 <span class="s2">"rho_accommodates_trimmed"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">rho</span><span class="p">,</span> <span class="mi">3</span><span class="p">)})</span>
-<span class="n">sens</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">sens</span><span class="p">)</span>
+    <span class="n">sens</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+        <span class="s2">"city"</span><span class="p">:</span> <span class="n">city</span><span class="p">,</span> <span class="s2">"currency"</span><span class="p">:</span> <span class="n">CURRENCY</span><span class="p">[</span><span class="n">city</span><span class="p">],</span>
+        <span class="s2">"n_full"</span><span class="p">:</span> <span class="n">n_full</span><span class="p">,</span> <span class="s2">"n_trimmed"</span><span class="p">:</span> <span class="n">n_trim</span><span class="p">,</span>
+        <span class="s2">"H_full"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">h_full</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"H_trimmed"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+        <span class="s2">"p_trimmed"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">p</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="s2">"eps2_full"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">e2_full</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">"eps2_trimmed"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">e2_trim</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
+        <span class="s2">"effect_full"</span><span class="p">:</span> <span class="n">eps_strength</span><span class="p">(</span><span class="n">e2_full</span><span class="p">),</span> <span class="s2">"effect_trimmed"</span><span class="p">:</span> <span class="n">eps_strength</span><span class="p">(</span><span class="n">e2_trim</span><span class="p">),</span>
+        <span class="s2">"rho_accommodates_full"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">rho_full</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
+        <span class="s2">"rho_accommodates_trimmed"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">rho</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
+        <span class="s2">"rho_effect_full"</span><span class="p">:</span> <span class="n">rho_strength</span><span class="p">(</span><span class="n">rho_full</span><span class="p">),</span>
+        <span class="s2">"rho_effect_trimmed"</span><span class="p">:</span> <span class="n">rho_strength</span><span class="p">(</span><span class="n">rho</span><span class="p">),</span>
+    <span class="p">})</span>
+<span class="n">sens</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">sens</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"eps2_full"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="n">sens</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">TAB</span> <span class="o">/</span> <span class="s2">"sensitivity_extremes.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="n">display</span><span class="p">(</span><span class="n">sens</span><span class="p">)</span>
+<span class="n">label_changes</span> <span class="o">=</span> <span class="n">sens</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">sens</span><span class="p">[</span><span class="s2">"effect_full"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">sens</span><span class="p">[</span><span class="s2">"effect_trimmed"</span><span class="p">],</span> <span class="s2">"city"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="n">rho_label_changes</span> <span class="o">=</span> <span class="n">sens</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">sens</span><span class="p">[</span><span class="s2">"rho_effect_full"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">sens</span><span class="p">[</span><span class="s2">"rho_effect_trimmed"</span><span class="p">],</span> <span class="s2">"city"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="n">rho_moves</span> <span class="o">=</span> <span class="p">(</span><span class="n">sens</span><span class="p">[</span><span class="s2">"rho_accommodates_trimmed"</span><span class="p">]</span> <span class="o">-</span> <span class="n">sens</span><span class="p">[</span><span class="s2">"rho_accommodates_full"</span><span class="p">])</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Cities checked: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">sens</span><span class="p">)</span><span class="si">}</span><span class="s2"> (all 10) | extreme rows removed: </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">'is_extreme'</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Kruskal-Wallis epsilon-squared band changed in:"</span><span class="p">,</span> <span class="n">label_changes</span> <span class="ow">or</span> <span class="s2">"no city"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Spearman rho band changed in:"</span><span class="p">,</span> <span class="n">rho_label_changes</span> <span class="ow">or</span> <span class="s2">"no city"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Largest |change| in Spearman rho (accommodates): </span><span class="si">{</span><span class="n">rho_moves</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Conclusions are retained when far-out extreme prices are removed -&gt; findings are not driven by outliers."</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -10924,36 +10962,202 @@ of listings and host indicators for ~54–60%, so pairwise n is reported per cit
 <tr style="text-align: right;">
 <th></th>
 <th>city</th>
+<th>currency</th>
+<th>n_full</th>
+<th>n_trimmed</th>
+<th>H_full</th>
 <th>H_trimmed</th>
 <th>p_trimmed</th>
+<th>eps2_full</th>
 <th>eps2_trimmed</th>
+<th>effect_full</th>
+<th>effect_trimmed</th>
+<th>rho_accommodates_full</th>
 <th>rho_accommodates_trimmed</th>
+<th>rho_effect_full</th>
+<th>rho_effect_trimmed</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<th>0</th>
-<td>Paris</td>
-<td>5154.6</td>
+<th>9</th>
+<td>Sydney</td>
+<td>AUD</td>
+<td>33630</td>
+<td>31805</td>
+<td>14359.6</td>
+<td>13679.8</td>
 <td>0.00e+00</td>
-<td>0.0828</td>
-<td>0.507</td>
+<td>0.4270</td>
+<td>0.4301</td>
+<td>large</td>
+<td>large</td>
+<td>0.680</td>
+<td>0.647</td>
+<td>strong</td>
+<td>strong</td>
 </tr>
 <tr>
-<th>1</th>
+<th>5</th>
 <td>New York</td>
+<td>USD</td>
+<td>36984</td>
+<td>35777</td>
+<td>15303.2</td>
 <td>15103.4</td>
 <td>0.00e+00</td>
+<td>0.4137</td>
 <td>0.4221</td>
+<td>large</td>
+<td>large</td>
+<td>0.554</td>
 <td>0.537</td>
+<td>strong</td>
+<td>strong</td>
+</tr>
+<tr>
+<th>4</th>
+<td>Mexico City</td>
+<td>MXN</td>
+<td>20058</td>
+<td>19308</td>
+<td>6586.4</td>
+<td>6666.4</td>
+<td>0.00e+00</td>
+<td>0.3283</td>
+<td>0.3452</td>
+<td>large</td>
+<td>large</td>
+<td>0.557</td>
+<td>0.551</td>
+<td>strong</td>
+<td>strong</td>
 </tr>
 <tr>
 <th>2</th>
+<td>Hong Kong</td>
+<td>HKD</td>
+<td>7087</td>
+<td>6789</td>
+<td>1889.3</td>
+<td>1890.9</td>
+<td>0.00e+00</td>
+<td>0.2663</td>
+<td>0.2782</td>
+<td>large</td>
+<td>large</td>
+<td>0.513</td>
+<td>0.507</td>
+<td>strong</td>
+<td>strong</td>
+</tr>
+<tr>
+<th>3</th>
+<td>Istanbul</td>
+<td>TRY</td>
+<td>24517</td>
+<td>23519</td>
+<td>5308.3</td>
+<td>5228.0</td>
+<td>0.00e+00</td>
+<td>0.2164</td>
+<td>0.2222</td>
+<td>large</td>
+<td>large</td>
+<td>0.506</td>
+<td>0.493</td>
+<td>strong</td>
+<td>moderate</td>
+</tr>
+<tr>
+<th>8</th>
+<td>Rome</td>
+<td>EUR</td>
+<td>27641</td>
+<td>26523</td>
+<td>4243.5</td>
+<td>4176.8</td>
+<td>0.00e+00</td>
+<td>0.1534</td>
+<td>0.1574</td>
+<td>large</td>
+<td>large</td>
+<td>0.494</td>
+<td>0.482</td>
+<td>moderate</td>
+<td>moderate</td>
+</tr>
+<tr>
+<th>7</th>
+<td>Rio de Janeiro</td>
+<td>BRL</td>
+<td>26608</td>
+<td>25097</td>
+<td>4062.9</td>
+<td>3750.0</td>
+<td>0.00e+00</td>
+<td>0.1526</td>
+<td>0.1493</td>
+<td>large</td>
+<td>large</td>
+<td>0.518</td>
+<td>0.483</td>
+<td>strong</td>
+<td>moderate</td>
+</tr>
+<tr>
+<th>1</th>
 <td>Cape Town</td>
+<td>ZAR</td>
+<td>19086</td>
+<td>17922</td>
+<td>2689.3</td>
 <td>2437.5</td>
 <td>0.00e+00</td>
+<td>0.1408</td>
 <td>0.1359</td>
+<td>large</td>
+<td>medium</td>
+<td>0.671</td>
 <td>0.627</td>
+<td>strong</td>
+<td>strong</td>
+</tr>
+<tr>
+<th>6</th>
+<td>Paris</td>
+<td>EUR</td>
+<td>64628</td>
+<td>62233</td>
+<td>5339.0</td>
+<td>5154.6</td>
+<td>0.00e+00</td>
+<td>0.0826</td>
+<td>0.0828</td>
+<td>medium</td>
+<td>medium</td>
+<td>0.529</td>
+<td>0.507</td>
+<td>strong</td>
+<td>strong</td>
+</tr>
+<tr>
+<th>0</th>
+<td>Bangkok</td>
+<td>THB</td>
+<td>19360</td>
+<td>18441</td>
+<td>933.0</td>
+<td>991.6</td>
+<td>1.21e-214</td>
+<td>0.0480</td>
+<td>0.0536</td>
+<td>small</td>
+<td>small</td>
+<td>0.313</td>
+<td>0.280</td>
+<td>moderate</td>
+<td>small</td>
 </tr>
 </tbody>
 </table>
@@ -10963,7 +11167,11 @@ of listings and host indicators for ~54–60%, so pairwise n is reported per cit
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Conclusions are retained when far-out extreme prices are removed -&gt; findings are not driven by outliers.
+<pre>Cities checked: 10 (all 10) | extreme rows removed: 12,185
+Kruskal-Wallis epsilon-squared band changed in: ['Cape Town']
+Spearman rho band changed in: ['Istanbul', 'Rio de Janeiro', 'Bangkok']
+Largest |change| in Spearman rho (accommodates): 0.044
+Conclusions are retained when far-out extreme prices are removed -&gt; findings are not driven by outliers.
 </pre>
 </div>
 </div>
@@ -11439,13 +11647,7 @@ Outputs written to:
   outputs\figures\fig07_review_activity.png
   outputs\figures\fig08_host_response_vs_rating.png
   outputs\figures\fig_missingness.png
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>  outputs\tables\city_market_profile.csv
+  outputs\tables\city_market_profile.csv
   outputs\tables\duplicate_review_ids.csv
   outputs\tables\h1_all_cities.csv
   outputs\tables\h1_focal_cities.csv

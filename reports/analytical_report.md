@@ -65,8 +65,8 @@ essential for H3 (see the truncation note below).
 **Preparation decisions (full detail in `cleaning_log.md`).**
 - `price` is already an integer in local currency — no text parsing required.
 - 113 non-positive prices removed; 279,599 listings retained.
-- Far-out extremes flagged per city at `Q3 + 3·IQR` (not deleted); sensitivity check re-runs tests
-  without them.
+- Far-out extremes flagged per city at `Q3 + 3·IQR` (not deleted); sensitivity check re-runs the
+  H1 and H2 tests without them in all 10 cities.
 - Missing values are **not imputed**: `district` 86.8%, host response 46.0%, review scores 32.7%,
   `bedrooms` 10.5%. Each test reports its own pairwise n.
 - All price analysis is **within-city**; no raw cross-currency comparison is made.
@@ -299,15 +299,37 @@ detectably affect ratings in this extract.
 
 ### Sensitivity to extreme prices
 
-Re-running H1 and H2 with per-city far-out prices removed leaves conclusions intact:
+Re-running H1 and H2 with per-city far-out prices removed (`Q3 + 3·IQR`) leaves every conclusion
+intact across **all 10 cities**:
 
-| City | ε² (trimmed) | ρ accommodates (trimmed) |
-|---|---:|---:|
-| Paris | 0.083 | 0.507 |
-| New York | 0.422 | 0.537 |
-| Cape Town | 0.136 | 0.627 |
+| City | ε² (full) | ε² (trimmed) | ρ accommodates (full) | ρ accommodates (trimmed) |
+|---|---:|---:|---:|---:|
+| Sydney | 0.427 | 0.430 | 0.680 | 0.647 |
+| New York | 0.414 | 0.422 | 0.554 | 0.537 |
+| Mexico City | 0.328 | 0.345 | 0.557 | 0.551 |
+| Hong Kong | 0.266 | 0.278 | 0.513 | 0.507 |
+| Istanbul | 0.216 | 0.222 | 0.506 | 0.493 |
+| Rome | 0.153 | 0.157 | 0.494 | 0.482 |
+| Rio de Janeiro | 0.153 | 0.149 | 0.518 | 0.483 |
+| Cape Town | 0.141 | 0.136 | 0.671 | 0.627 |
+| Paris | 0.083 | 0.083 | 0.529 | 0.507 |
+| Bangkok | 0.048 | 0.054 | 0.313 | 0.280 |
 
-The findings are therefore not an artefact of a handful of luxury listings.
+**What changes and what does not.** No result flips direction and no city loses significance: every
+city still rejects H₀ for room type and still shows a positive capacity–price association. Three
+effect-size *bands* move at the margin, and they are reported here rather than hidden:
+
+- **Cape Town** — ε² falls from 0.141 to 0.136, moving the Kruskal–Wallis effect from **large** to
+  **medium**.
+- **Istanbul** (ρ 0.506 → 0.493) and **Rio de Janeiro** (ρ 0.518 → 0.483) — the capacity
+  association moves from the **strong** to the **moderate** band.
+- **Bangkok** — ρ falls from 0.313 to 0.280, moving the capacity association from **moderate** to
+  **small**.
+
+The largest movement in any reported statistic is |Δρ| = 0.044 (Cape Town). The findings are
+therefore not an artefact of a handful of luxury listings, although the size of the room-type effect
+in Cape Town and the strength of the capacity association in three markets are sensitive to a
+handful of extreme listings.
 
 ---
 
@@ -345,8 +367,9 @@ All figures are in `outputs/figures/` at 300 dpi and are embedded in the noteboo
 - **Uneven review activity.** Review counts depend on listing age and market; they are not a
   satisfaction measure.
 - **Missing district data.** Neighbourhood-level conclusions are not defensible on this extract.
-- **Extreme prices.** Flagged per city and tested for sensitivity; results hold, but advertised
-  luxury prices still inflate means.
+- **Extreme prices.** Flagged per city and tested for sensitivity in all 10 cities; direction and
+  significance hold, three effect-size bands shift at the margin (see §6), and advertised luxury
+  prices still inflate means.
 - **No bookings or occupancy.** Prices are advertised prices, not revenue or profit.
 - **Truncated Reviews file — resolved.** The first supplied copy held 19.5% of the rows with
   non-random coverage; the complete file was recovered from the original archive and re-verified

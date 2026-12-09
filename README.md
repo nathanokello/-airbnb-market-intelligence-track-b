@@ -113,7 +113,10 @@ A pre-rendered HTML copy is at `reports/01_airbnb_trackB.html`.
   rating point in practice. A textbook "statistically significant, practically negligible" result.
 - **Host response rate is weakly linked to ratings** (ρ 0.03–0.17, consistent direction);
   **host acceptance rate shows no measurable relationship** (null finding, ρ −0.07 to +0.08).
-- **Robust to extremes**: removing per-city `Q3 + 3·IQR` outliers leaves conclusions unchanged.
+- **Robust to extremes**: removing per-city `Q3 + 3·IQR` outliers in **all 10 cities** leaves every
+  conclusion intact — no result changes direction or loses significance. Three effect-size bands
+  move at the margin: Cape Town's ε² drops from large to medium (0.141 → 0.136), and the capacity
+  ρ band drops one step in Istanbul, Rio de Janeiro and Bangkok.
 - **Review activity is weakly *negatively* associated with ratings** (ρ −0.03 to −0.28 across all 10
   cities; pooled ρ = −0.205). Because a listing's rating is an aggregate of its reviews, this is
   largely mechanical — review count is a popularity/age indicator, not a quality indicator.

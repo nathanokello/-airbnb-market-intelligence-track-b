@@ -78,7 +78,7 @@ No missing values in `price`, `city`, `room_type`, `property_type`, `accommodate
 | Non-positive prices (0) | 113 | Excluded from price statistics |
 | Negative prices | 0 | — |
 | Prices > 10,000 | 1,284 | **Not** deleted; per-city `Q3 + 3·IQR` flag used |
-| Flagged far-out extremes | see `outputs/tables/h2_spearman.csv` + notebook | Retained; sensitivity test re-runs without them |
+| Flagged far-out extremes | see `outputs/tables/sensitivity_extremes.csv` + notebook | Retained; sensitivity test re-runs H1/H2 without them in all 10 cities |
 
 `price` is stored as an **integer** in local currency; no symbols, commas or text to parse.
 
@@ -111,8 +111,9 @@ is within-city. No raw cross-currency comparison is made.**
 - Listing counts reconciled between pandas and DuckDB (279,712).
 - Review counts reconciled between DuckDB and file line count (5,373,143).
 - Referential integrity verified with an anti-join (0 orphan reviews).
-- Extreme-price sensitivity check re-runs H1/H2 with flagged rows removed; effect sizes and
-  Spearman correlations are materially unchanged (see `outputs/tables/sensitivity_extremes.csv`).
+- Extreme-price sensitivity check re-runs H1/H2 with flagged rows removed in **all 10 cities**;
+  no result changes direction or loses significance, though three effect-size bands move at the
+  margin (see `outputs/tables/sensitivity_extremes.csv`).
 
 ---
 
