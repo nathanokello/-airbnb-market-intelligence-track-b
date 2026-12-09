@@ -18,7 +18,7 @@
 | 7 | Hypothesis testing | H1 (Kruskal–Wallis + Dunn), H2 (Spearman), H4 (Kruskal–Wallis + Dunn), H5 (Spearman) with effect sizes; H3 correctly deferred | Notebook §5–6, `outputs/tables/h1–h5*.csv` |
 | 8 | Robustness | Per-city extreme-price flagging and sensitivity re-run | `outputs/tables/sensitivity_extremes.csv` |
 | 9 | Reporting | 9-section analytical report, data-quality summary, success criteria, cleaning log, README | `reports/analytical_report.md` and `docs/` |
-| 10 | Communication assets | Presentation script (9 slides, ~8 min), LinkedIn and X drafts | `presentation/outline.md`, `docs/social_posts.md` |
+| 10 | Communication assets | Presentation script (9 slides, ~8 min) and LinkedIn/X drafts | Local-only working files — intentionally not published to this repository |
 
 **Tools used:** Python 3.14, pandas, NumPy, SciPy, DuckDB, Polars, Matplotlib, Seaborn, statsmodels,
 scikit-posthocs, JupyterLab, Git. **Microsoft Excel was not used at any stage.**

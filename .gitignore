@@ -28,6 +28,11 @@ Thumbs.db
 .vscode/
 .idea/
 
+# --- Local-only working files (kept on this machine, not published) ---
+# Personal presentation materials and social-media drafts: useful for me, irrelevant to a reviewer.
+presentation/
+docs/social_posts.md
+
 # --- Secrets ---
 .env
 *.key

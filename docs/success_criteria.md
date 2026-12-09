@@ -40,6 +40,6 @@ Both open items are documented rather than hidden, and neither affects the compl
 | Clear file names and folder structure | ✅ |
 | Evidence of individual contribution and collaboration | ✅ `docs/contribution_and_collaboration.md` |
 | Record of improvements after feedback | ✅ `docs/feedback_and_improvements.md` |
-| Recorded presentation (5–10 min) | ⬜ **user action** — script at `presentation/outline.md` |
+| Recorded presentation (5–10 min) | ⬜ **user action** — local materials, not published |
 | GitHub repository updated | ⬜ **user action** — local repo ready, no remote yet |
-| LinkedIn + X posts | ⬜ **user action** — drafts at `docs/social_posts.md` |
+| LinkedIn + X posts | ⬜ **user action** — local drafts, not published |
