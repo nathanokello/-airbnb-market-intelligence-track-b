@@ -14,7 +14,7 @@ review activity across 10 major cities — using listings and historical review 
 | [Executed notebook (HTML)](reports/01_airbnb_trackB.html) | The full analysis with outputs, open in any browser |
 | [Analytical report](reports/analytical_report.md) | 9-section written report |
 | [Data-quality summary](docs/data_quality_summary.md) | Integrity checks, missingness, price validity |
-| [Success criteria](docs/success_criteria.md) | 12 measurable criteria with evidence and status |
+| [Success criteria](docs/success_criteria.md) | 13 measurable criteria with evidence and status |
 
 
 > **Scope note:** prices are *advertised* prices in local currencies, not booking revenue.
@@ -99,7 +99,7 @@ A pre-rendered HTML copy is at `reports/01_airbnb_trackB.html`.
    review count ↔ score), with assumption checks and effect sizes.
 5. **Report** — 9-section analytical report, limitations, recommendations.
 
-### Key findings (Listings-side analysis — complete)
+### Key findings (complete dataset — 279,712 listings and 5,373,143 reviews)
 
 - **Room type separates price in all 10 cities** (Kruskal–Wallis, p < 0.001). Practical effect size
   ranges from small (Bangkok ε²=0.05) and medium (Paris ε²=0.08) to large (New York 0.41, Sydney 0.43).
@@ -112,9 +112,13 @@ A pre-rendered HTML copy is at `reports/01_airbnb_trackB.html`.
 - **Host response rate is weakly linked to ratings** (ρ 0.03–0.17, consistent direction);
   **host acceptance rate shows no measurable relationship** (null finding, ρ −0.07 to +0.08).
 - **Robust to extremes**: removing per-city `Q3 + 3·IQR` outliers leaves conclusions unchanged.
-- **Review-activity tests (H3) are deferred** because the supplied `Reviews.csv` is truncated to
-  1,048,575 of 5,373,143 rows (~19.5%). Reporting on it would be biased.
-- **Four hypotheses are fully tested** (H1, H2, H4, H5) — the brief requires at least three.
+- **Review activity is weakly *negatively* associated with ratings** (ρ −0.03 to −0.28 across all 10
+  cities; pooled ρ = −0.205). Because a listing's rating is an aggregate of its reviews, this is
+  largely mechanical — review count is a popularity/age indicator, not a quality indicator.
+- **Complete dataset used**: the first supplied `Reviews.csv` copy was truncated (1,048,575 rows) and
+  **non-randomly** so (9.2% coverage on high-`listing_id` listings); the complete 5,373,143-row file
+  was recovered from the original archive and re-verified before any review analysis was run.
+- **Five hypotheses are fully tested** (H1, H2, H3, H4, H5) — the brief requires at least three.
 
 Full numbers: `reports/analytical_report.md`, `outputs/tables/`, and the executed notebook.
 
@@ -158,16 +162,18 @@ Full numbers: `reports/analytical_report.md`, `outputs/tables/`, and the execute
 - [x] Evidence of individual contribution and collaboration — `docs/contribution_and_collaboration.md`
 - [x] Record of improvements made after feedback — `docs/feedback_and_improvements.md`
 - [x] Clear file names and folder structure
-- [x] Success criteria (12, with evidence) — `docs/success_criteria.md`
+- [x] Success criteria (13, with evidence) — `docs/success_criteria.md`
 
 
-### Open data item
+### Data item — resolved
 
-- [ ] **Complete `Reviews.csv` (5,373,143 rows)** — closes H3 and the duplicate-review-ID check.
-      The notebook detects completeness automatically and runs the deferred cells on its own.
+- [x] ~~Complete `Reviews.csv`~~ — **resolved.** The complete 5,373,143-row file was recovered from
+      the original archive, re-verified and is used throughout; H3 and the duplicate-review-ID
+      investigation are complete. The truncated copy is kept locally in `local_archive/` for the
+      audit trail and is not published.
 
 ### Final check before submitting
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\01_validate.py    # 31/32 pass; 1 expected failure = Reviews gap
+.\.venv\Scripts\python.exe scripts\01_validate.py    # 34/34 checks pass
 ```
