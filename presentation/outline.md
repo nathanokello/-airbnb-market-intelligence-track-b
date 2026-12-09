@@ -4,6 +4,10 @@
 **Files:** `notebooks/01_airbnb_trackB.ipynb`, `outputs/figures/`, `reports/analytical_report.md`
 **Repo:** https://github.com/nathanokello/-airbnb-market-intelligence-track-b
 
+> **Ready-to-present deck:** open `presentation/slides.html` in a browser.
+> `←` / `→` to navigate, `N` for speaker notes, `Ctrl+P` to export a PDF.
+> Every figure is embedded, so it works offline with no setup.
+
 ---
 
 ### Slide 1 — Title & hook (30 s)

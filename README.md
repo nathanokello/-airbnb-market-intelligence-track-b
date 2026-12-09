@@ -15,6 +15,7 @@ review activity across 10 major cities — using listings and historical review 
 | [Analytical report](reports/analytical_report.md) | 9-section written report |
 | [Data-quality summary](docs/data_quality_summary.md) | Integrity checks, missingness, price validity |
 | [Success criteria](docs/success_criteria.md) | 12 measurable criteria with evidence and status |
+| [Slide deck](presentation/slides.html) | Ready-to-present 9-slide deck (arrows to navigate, `N` for speaker notes) |
 
 > **Scope note:** prices are *advertised* prices in local currencies, not booking revenue.
 > No cross-city raw-price comparisons are made. Findings describe *associations*, not causation.
@@ -159,7 +160,7 @@ Full numbers: `reports/analytical_report.md`, `outputs/tables/`, and the execute
 - [x] Evidence of data inspection, validation and testing — `cleaning_log.md`, `scripts/01_validate.py`, `docs/data_quality_summary.md`
 - [x] Evidence of individual contribution and collaboration — `docs/contribution_and_collaboration.md`
 - [x] Record of improvements made after feedback — `docs/feedback_and_improvements.md`
-- [ ] Recorded presentation (5–10 min) — script ready at `presentation/outline.md` **(your action)**
+- [ ] Recorded presentation (5–10 min) — deck at `presentation/slides.html`, script at `presentation/outline.md` **(your action)**
 - [x] Clear file names and folder structure
 - [x] Success criteria (12, with evidence) — `docs/success_criteria.md`
 
