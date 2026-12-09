@@ -2,8 +2,9 @@
 ## Statistical Analysis Report — Track B (Data Science)
 
 **Programme:** AnalystLab Africa Experience Lab · Week 1 · Batch G
-**Author:** _[Your name]_
-**Date:** 2026-12-07
+**Author:** Nathan Okello
+**Repository:** https://github.com/nathanokello/-airbnb-market-intelligence-track-b
+**Date:** 2026-12-09
 **Data:** Airbnb Listings (279,712 records) and Reviews (truncated extract: 1,048,575 of 5,373,143 records)
 **Tools:** Python 3.14, pandas, NumPy, SciPy, DuckDB, Matplotlib, Seaborn, statsmodels, scikit-posthocs
 

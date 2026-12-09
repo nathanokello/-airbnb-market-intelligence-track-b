@@ -2,6 +2,7 @@
 
 **Target:** ~8 minutes · 9 slides · Track B (Data Science)
 **Files:** `notebooks/01_airbnb_trackB.ipynb`, `outputs/figures/`, `reports/analytical_report.md`
+**Repo:** https://github.com/nathanokello/-airbnb-market-intelligence-track-b
 
 ---
 

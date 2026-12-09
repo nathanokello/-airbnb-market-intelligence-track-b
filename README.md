@@ -3,9 +3,18 @@
 **Programme:** AnalystLab Africa Experience Lab — Week 1
 **Track:** B — Data Science
 **Deadline:** Thursday, 11:59 PM WAT
+**Author:** Nathan Okello · **Repo:** https://github.com/nathanokello/-airbnb-market-intelligence-track-b
 
 Statistical investigation of how advertised Airbnb prices vary by room type, capacity and
 review activity across 10 major cities — using listings and historical review records.
+
+| Link | What it is |
+|---|---|
+| [Repository](https://github.com/nathanokello/-airbnb-market-intelligence-track-b) | This project — code, notebook, figures, report |
+| [Executed notebook (HTML)](reports/01_airbnb_trackB.html) | The full analysis with outputs, open in any browser |
+| [Analytical report](reports/analytical_report.md) | 9-section written report |
+| [Data-quality summary](docs/data_quality_summary.md) | Integrity checks, missingness, price validity |
+| [Success criteria](docs/success_criteria.md) | 12 measurable criteria with evidence and status |
 
 > **Scope note:** prices are *advertised* prices in local currencies, not booking revenue.
 > No cross-city raw-price comparisons are made. Findings describe *associations*, not causation.
@@ -26,7 +35,9 @@ individual city markets.
 
 - **Primary:** How does advertised price vary by room type *within* individual cities?
 - **Supporting 1:** Are bedrooms / accommodation capacity associated with advertised price?
-- **Supporting 2:** Is review activity (review count) associated with listing-level review scores?
+- **Supporting 2:** Do listing-level review scores differ across room types within a city?
+- **Supporting 3:** Are host response / acceptance indicators associated with review scores?
+- **Deferred:** Is review activity associated with review scores? (requires the complete Reviews file)
 
 Hypotheses (H0/H1), tests and effect sizes are documented in the notebook and report.
 
