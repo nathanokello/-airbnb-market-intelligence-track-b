@@ -113,7 +113,7 @@ def main() -> int:
         "README.md", "cleaning_log.md",
         "docs/data_quality_summary.md", "reports/analytical_report.md",
         "docs/success_criteria.md", "docs/contribution_and_collaboration.md",
-        "docs/feedback_and_improvements.md",
+        "docs/feedback_and_improvements.md", "docs/project_requirements.md",
     ]
     missing = [d for d in required_docs if not (ROOT / d).exists()]
     check("All required documentation present", not missing, f"missing={missing or 'none'}")

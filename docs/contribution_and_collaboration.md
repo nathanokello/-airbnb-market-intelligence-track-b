@@ -59,6 +59,6 @@ independent until their owners connect them.
 ## 4. Reflection on working standards
 
 **What I would do differently with more time:** obtain the complete `Reviews.csv` before starting
-analysis so the review-activity hypothesis could be tested from the outset rather than deferred, and
-add an automated regression-test suite so the validation script asserts values rather than
-recomputing them.
+analysis so the review-activity hypothesis could be tested from the outset rather than deferred (it
+was recovered and tested later — see F-03), and add an automated regression-test suite so the
+validation script asserts values rather than recomputing them.
