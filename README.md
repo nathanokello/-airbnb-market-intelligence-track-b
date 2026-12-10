@@ -64,33 +64,92 @@ scikit-posthocs · Jupyter. **Microsoft Excel is not used.**
 ├── reports/            # analytical report + executed notebook (HTML)
 ├── docs/               # data quality, success criteria, brief of record
 ├── cleaning_log.md     # every cleaning decision
-├── requirements.txt
+├── requirements.txt    # readable minimum dependency set
+├── requirements.lock.txt # exact versions that ran the notebook
 └── README.md
 ```
 
 ## 5. Setup & reproduction
 
+**Tested environment.** Python **3.14.3** on **Windows 11 Pro (64-bit)** — those are the versions
+that produced every committed result. The exact dependency set is pinned in
+`requirements.lock.txt`; `requirements.txt` is the readable minimum. The analysis itself
+(pandas + DuckDB) is platform-independent.
+
+### 5.1 Where the raw data comes from
+
+The four source files are **not in this repository** — they are the dataset supplied with the
+AnalystLab Africa Week 1 Track B brief. Obtain them from the programme's shared dataset, then copy
+them into `data/raw/`:
+
+| File | Rows | Used for |
+|---|---:|---|
+| `Listings.csv` | 279,712 | listing, host, price, location and score fields |
+| `Reviews.csv` | 5,373,143 | review activity (handled out-of-core with DuckDB) |
+| `Listings_data_dictionary.csv` | 33 | field definitions (brief filename: `Listings_data_dictionary(1).csv`) |
+| `Reviews_data_dictionary.csv` | 4 | field definitions (brief filename: `Reviews_data_dictionary(1).csv`) |
+
+`data/raw/` is gitignored, so no raw data is ever published. The notebook detects the `Reviews.csv`
+row count automatically and will not report review-based results unless the file is the complete
+5,373,143-row extract.
+
+### 5.2 Create the environment
+
+| Step | Windows (PowerShell) | macOS / Linux (bash) |
+|---|---|---|
+| 1. Create a virtual environment | `python -m venv .venv` | `python3 -m venv .venv` |
+| 2. Activate it | `.\.venv\Scripts\Activate.ps1` | `source .venv/bin/activate` |
+| 3. Install dependencies | `.\.venv\Scripts\python.exe -m pip install -r requirements.txt` | `python -m pip install -r requirements.txt` |
+| 4. (Optional) pin the exact tested versions | `.\.venv\Scripts\python.exe -m pip install -r requirements.lock.txt` | `python -m pip install -r requirements.lock.txt` |
+| 5. Open the notebook interactively | `.\.venv\Scripts\jupyter-lab notebooks/` | `jupyter-lab notebooks/` |
+
+### 5.3 Run the notebook top to bottom (headless)
+
+**Windows — PowerShell**
+
 ```powershell
-# 1. Create / activate environment (already created)
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-
-# 2. Install dependencies
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-
-# 3. Place the four raw files in data/raw/
-#    Listings.csv, Reviews.csv,
-#    Listings_data_dictionary(1).csv, Reviews_data_dictionary(1).csv
-
-# 4. Run the notebook top to bottom (headless, reproducible)
-.\.venv\Scripts\python.exe -m nbconvert --to notebook --execute --inplace ^
-  notebooks\01_airbnb_trackB.ipynb --ExecutePreprocessor.timeout=600
-
-# 5. Or open the interactive copy
-.\.venv\Scripts\jupyter-lab notebooks/
+.\.venv\Scripts\python.exe -m nbconvert --to notebook --execute --inplace `
+  notebooks\01_airbnb_trackB.ipynb --ExecutePreprocessor.timeout=1200
 ```
 
-A pre-rendered HTML copy is at `reports/01_airbnb_trackB.html`.
+**macOS / Linux — bash**
+
+```bash
+python -m nbconvert --to notebook --execute --inplace \
+  notebooks/01_airbnb_trackB.ipynb --ExecutePreprocessor.timeout=1200
+```
+
+Then re-export the HTML copy of the executed notebook:
+
+```powershell
+# Windows — PowerShell
+.\.venv\Scripts\python.exe -m nbconvert --to html --output-dir reports notebooks\01_airbnb_trackB.ipynb
+```
+
+```bash
+# macOS / Linux — bash
+python -m nbconvert --to html --output-dir reports notebooks/01_airbnb_trackB.ipynb
+```
+
+A full run takes about 4–6 minutes on the tested machine and rewrites `outputs/figures/` and
+`outputs/tables/` in place. A pre-rendered HTML copy is already committed at
+`reports/01_airbnb_trackB.html`.
+
+### 5.4 Validate the published numbers
+
+```powershell
+# Windows — PowerShell
+.\.venv\Scripts\python.exe scripts\01_validate.py
+```
+
+```bash
+# macOS / Linux — bash
+python scripts/01_validate.py
+```
+
+The script re-derives the headline counts with DuckDB rather than pandas and recomputes the
+exported H1/H2 statistics from the raw file, so a reviewer can confirm the tables without trusting
+the notebook.
 
 ## 6. Methodology (summary)
 
@@ -160,7 +219,7 @@ Full numbers: `reports/analytical_report.md`, `outputs/tables/`, and the execute
 - [x] ≥5 visualisations — **9** in `outputs/figures/`
 - [x] Statistical analysis report (9 sections) — `reports/analytical_report.md`
 - [x] Research findings and recommendations (7, each evidence-linked)
-- [x] Instructions for reproducing the analysis — §5 above + `requirements.txt`
+- [x] Instructions for reproducing the analysis — §5 above + `requirements.txt` / `requirements.lock.txt`
 
 ### Final submission
 

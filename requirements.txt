@@ -1,4 +1,6 @@
 # Track B - Data Science environment
+# Readable minimum dependency set. For the exact versions that ran the notebook
+# (Python 3.14.3, Windows 11 Pro 64-bit) use requirements.lock.txt.
 # Install:  .venv\Scripts\python -m pip install -r requirements.txt
 pandas>=2.2
 numpy>=2.0

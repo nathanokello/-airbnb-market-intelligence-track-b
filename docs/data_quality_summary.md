@@ -69,6 +69,11 @@ re-verified from its installed path — 5,373,143 rows, 5,372,983 distinct `revi
 No missing values in `price`, `city`, `room_type`, `property_type`, `accommodates`,
 `latitude`, `longitude`.
 
+**Text encoding.** Some free-text fields in the source file (e.g. the listing `name`) contain
+mojibake such as `mÃ‚Â²`. This does not affect the numeric analysis, because no free-text field is
+used in any statistical test — only `city`, `room_type`, `property_type` and numeric columns enter
+the models.
+
 ---
 
 ## 4. Price validity
