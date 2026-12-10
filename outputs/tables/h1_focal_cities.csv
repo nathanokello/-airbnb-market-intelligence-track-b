@@ -1,4 +1,4 @@
-city,currency,n,groups,H,p_value,epsilon_squared,effect,significant_pairs,median_price_by_room
-Paris,EUR,64628,4,5339.0,0.00e+00,0.0826,medium,6/6,"{'Entire place': 82.0, 'Hotel room': 162.0, 'Private room': 53.0, 'Shared room': 34.0}"
-New York,USD,36984,4,15303.2,0.00e+00,0.4137,large,6/6,"{'Entire place': 140.0, 'Hotel room': 163.0, 'Private room': 60.0, 'Shared room': 45.0}"
-Cape Town,ZAR,19086,4,2689.3,0.00e+00,0.1408,large,5/6,"{'Entire place': 1288.0, 'Hotel room': 1350.0, 'Private room': 622.0, 'Shared room': 282.0}"
+city,currency,n,groups,H,p_value,p_display,epsilon_squared,effect,significant_pairs,median_price_by_room
+Paris,EUR,64628,4,5339.0,0.0,< 0.001,0.0826,medium,6/6,"{'Entire place': 82.0, 'Hotel room': 162.0, 'Private room': 53.0, 'Shared room': 34.0}"
+New York,USD,36984,4,15303.2,0.0,< 0.001,0.4137,large,6/6,"{'Entire place': 140.0, 'Hotel room': 163.0, 'Private room': 60.0, 'Shared room': 45.0}"
+Cape Town,ZAR,19086,4,2689.3,0.0,< 0.001,0.1408,large,5/6,"{'Entire place': 1288.0, 'Hotel room': 1350.0, 'Private room': 622.0, 'Shared room': 282.0}"

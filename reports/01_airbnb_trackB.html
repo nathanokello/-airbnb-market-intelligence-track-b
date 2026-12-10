@@ -7916,6 +7916,17 @@ almost always tiny; practical significance is reported alongside statistical sig
 <span class="n">sns</span><span class="o">.</span><span class="n">set_theme</span><span class="p">(</span><span class="n">style</span><span class="o">=</span><span class="s2">"whitegrid"</span><span class="p">,</span> <span class="n">context</span><span class="o">=</span><span class="s2">"notebook"</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">"figure.dpi"</span><span class="p">:</span> <span class="mi">120</span><span class="p">,</span> <span class="s2">"savefig.dpi"</span><span class="p">:</span> <span class="mi">300</span><span class="p">,</span> <span class="s2">"axes.titlesize"</span><span class="p">:</span> <span class="mi">12</span><span class="p">,</span> <span class="s2">"axes.labelsize"</span><span class="p">:</span> <span class="mi">10</span><span class="p">})</span>
 
+<span class="k">def</span><span class="w"> </span><span class="nf">fmt_p</span><span class="p">(</span><span class="n">p</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Human-readable p-value.</span>
+
+<span class="sd">    A p-value that underflows float64 is exactly 0.0 in the exported numeric column;</span>
+<span class="sd">    it is displayed as '&lt; 0.001' rather than as a misleading '0.0'.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">p</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"&lt; 0.001"</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">p</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">"</span>
+
+
 <span class="k">def</span><span class="w"> </span><span class="nf">find_root</span><span class="p">(</span><span class="n">start</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">())</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
     <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">[</span><span class="n">start</span><span class="p">,</span> <span class="o">*</span><span class="n">start</span><span class="o">.</span><span class="n">parents</span><span class="p">]:</span>
         <span class="k">if</span> <span class="p">(</span><span class="n">p</span> <span class="o">/</span> <span class="s2">"data"</span> <span class="o">/</span> <span class="s2">"raw"</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
@@ -9415,7 +9426,8 @@ in <strong>all 10 cities</strong>.</li>
 
     <span class="n">h1_rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
         <span class="s2">"city"</span><span class="p">:</span> <span class="n">city</span><span class="p">,</span> <span class="s2">"currency"</span><span class="p">:</span> <span class="n">CURRENCY</span><span class="p">[</span><span class="n">city</span><span class="p">],</span> <span class="s2">"n"</span><span class="p">:</span> <span class="n">n</span><span class="p">,</span> <span class="s2">"groups"</span><span class="p">:</span> <span class="n">k</span><span class="p">,</span>
-        <span class="s2">"H"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"p_value"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">p</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"epsilon_squared"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">e2</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
+        <span class="s2">"H"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"p_value"</span><span class="p">:</span> <span class="n">p</span><span class="p">,</span> <span class="s2">"p_display"</span><span class="p">:</span> <span class="n">fmt_p</span><span class="p">(</span><span class="n">p</span><span class="p">),</span>
+        <span class="s2">"epsilon_squared"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">e2</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
         <span class="s2">"effect"</span><span class="p">:</span> <span class="n">eps_strength</span><span class="p">(</span><span class="n">e2</span><span class="p">),</span> <span class="s2">"significant_pairs"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n_sig_pairs</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">k</span><span class="o">*</span><span class="p">(</span><span class="n">k</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">//</span><span class="mi">2</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
         <span class="s2">"median_price_by_room"</span><span class="p">:</span> <span class="n">sub</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"room_type"</span><span class="p">)[</span><span class="s2">"price"</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(),</span>
     <span class="p">})</span>
@@ -9669,6 +9681,7 @@ Dunn post-hoc — Cape Town (ZAR)
 <th>groups</th>
 <th>H</th>
 <th>p_value</th>
+<th>p_display</th>
 <th>epsilon_squared</th>
 <th>effect</th>
 <th>significant_pairs</th>
@@ -9682,7 +9695,8 @@ Dunn post-hoc — Cape Town (ZAR)
 <td>64628</td>
 <td>4</td>
 <td>5339.0</td>
-<td>0.00e+00</td>
+<td>0.0</td>
+<td>&lt; 0.001</td>
 <td>0.0826</td>
 <td>medium</td>
 <td>6/6</td>
@@ -9694,7 +9708,8 @@ Dunn post-hoc — Cape Town (ZAR)
 <td>36984</td>
 <td>4</td>
 <td>15303.2</td>
-<td>0.00e+00</td>
+<td>0.0</td>
+<td>&lt; 0.001</td>
 <td>0.4137</td>
 <td>large</td>
 <td>6/6</td>
@@ -9706,7 +9721,8 @@ Dunn post-hoc — Cape Town (ZAR)
 <td>19086</td>
 <td>4</td>
 <td>2689.3</td>
-<td>0.00e+00</td>
+<td>0.0</td>
+<td>&lt; 0.001</td>
 <td>0.1408</td>
 <td>large</td>
 <td>5/6</td>
@@ -9746,7 +9762,7 @@ Dunn post-hoc — Cape Town (ZAR)
     <span class="n">med</span> <span class="o">=</span> <span class="n">sub</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"room_type"</span><span class="p">)[</span><span class="s2">"price"</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">()</span>
     <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
         <span class="s2">"city"</span><span class="p">:</span> <span class="n">city</span><span class="p">,</span> <span class="s2">"currency"</span><span class="p">:</span> <span class="n">CURRENCY</span><span class="p">[</span><span class="n">city</span><span class="p">],</span> <span class="s2">"n"</span><span class="p">:</span> <span class="n">n</span><span class="p">,</span> <span class="s2">"H"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
-        <span class="s2">"p_value"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">p</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"epsilon_squared"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">e2</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
+        <span class="s2">"p_value"</span><span class="p">:</span> <span class="n">p</span><span class="p">,</span> <span class="s2">"p_display"</span><span class="p">:</span> <span class="n">fmt_p</span><span class="p">(</span><span class="n">p</span><span class="p">),</span> <span class="s2">"epsilon_squared"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">e2</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
         <span class="s2">"effect"</span><span class="p">:</span> <span class="n">eps_strength</span><span class="p">(</span><span class="n">e2</span><span class="p">),</span>
         <span class="s2">"median_entire"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">med</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"Entire place"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">),</span> <span class="mi">0</span><span class="p">),</span>
         <span class="s2">"median_private"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">med</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"Private room"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">),</span> <span class="mi">0</span><span class="p">),</span>
@@ -9791,6 +9807,7 @@ Dunn post-hoc — Cape Town (ZAR)
 <th>n</th>
 <th>H</th>
 <th>p_value</th>
+<th>p_display</th>
 <th>epsilon_squared</th>
 <th>effect</th>
 <th>median_entire</th>
@@ -9806,7 +9823,8 @@ Dunn post-hoc — Cape Town (ZAR)
 <td>AUD</td>
 <td>33630</td>
 <td>14359.6</td>
-<td>0.00e+00</td>
+<td>0.000000e+00</td>
+<td>&lt; 0.001</td>
 <td>0.4270</td>
 <td>large</td>
 <td>176.0</td>
@@ -9820,7 +9838,8 @@ Dunn post-hoc — Cape Town (ZAR)
 <td>USD</td>
 <td>36984</td>
 <td>15303.2</td>
-<td>0.00e+00</td>
+<td>0.000000e+00</td>
+<td>&lt; 0.001</td>
 <td>0.4137</td>
 <td>large</td>
 <td>140.0</td>
@@ -9834,7 +9853,8 @@ Dunn post-hoc — Cape Town (ZAR)
 <td>MXN</td>
 <td>20058</td>
 <td>6586.4</td>
-<td>0.00e+00</td>
+<td>0.000000e+00</td>
+<td>&lt; 0.001</td>
 <td>0.3283</td>
 <td>large</td>
 <td>950.0</td>
@@ -9848,7 +9868,8 @@ Dunn post-hoc — Cape Town (ZAR)
 <td>HKD</td>
 <td>7087</td>
 <td>1889.3</td>
-<td>0.00e+00</td>
+<td>0.000000e+00</td>
+<td>&lt; 0.001</td>
 <td>0.2663</td>
 <td>large</td>
 <td>690.0</td>
@@ -9862,7 +9883,8 @@ Dunn post-hoc — Cape Town (ZAR)
 <td>TRY</td>
 <td>24517</td>
 <td>5308.3</td>
-<td>0.00e+00</td>
+<td>0.000000e+00</td>
+<td>&lt; 0.001</td>
 <td>0.2164</td>
 <td>large</td>
 <td>350.0</td>
@@ -9876,7 +9898,8 @@ Dunn post-hoc — Cape Town (ZAR)
 <td>EUR</td>
 <td>27641</td>
 <td>4243.5</td>
-<td>0.00e+00</td>
+<td>0.000000e+00</td>
+<td>&lt; 0.001</td>
 <td>0.1534</td>
 <td>large</td>
 <td>77.0</td>
@@ -9890,7 +9913,8 @@ Dunn post-hoc — Cape Town (ZAR)
 <td>BRL</td>
 <td>26608</td>
 <td>4062.9</td>
-<td>0.00e+00</td>
+<td>0.000000e+00</td>
+<td>&lt; 0.001</td>
 <td>0.1526</td>
 <td>large</td>
 <td>350.0</td>
@@ -9904,7 +9928,8 @@ Dunn post-hoc — Cape Town (ZAR)
 <td>ZAR</td>
 <td>19086</td>
 <td>2689.3</td>
-<td>0.00e+00</td>
+<td>0.000000e+00</td>
+<td>&lt; 0.001</td>
 <td>0.1408</td>
 <td>large</td>
 <td>1288.0</td>
@@ -9918,7 +9943,8 @@ Dunn post-hoc — Cape Town (ZAR)
 <td>EUR</td>
 <td>64628</td>
 <td>5339.0</td>
-<td>0.00e+00</td>
+<td>0.000000e+00</td>
+<td>&lt; 0.001</td>
 <td>0.0826</td>
 <td>medium</td>
 <td>82.0</td>
@@ -9932,6 +9958,7 @@ Dunn post-hoc — Cape Town (ZAR)
 <td>THB</td>
 <td>19360</td>
 <td>933.0</td>
+<td>6.205262e-202</td>
 <td>6.21e-202</td>
 <td>0.0480</td>
 <td>small</td>
@@ -9982,7 +10009,7 @@ Dunn post-hoc — Cape Town (ZAR)
         <span class="n">s</span> <span class="o">=</span> <span class="n">sub</span><span class="p">[[</span><span class="n">xcol</span><span class="p">,</span> <span class="s2">"price"</span><span class="p">]]</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
         <span class="n">rho</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">spearmanr</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="n">xcol</span><span class="p">],</span> <span class="n">s</span><span class="p">[</span><span class="s2">"price"</span><span class="p">])</span>
         <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"city"</span><span class="p">:</span> <span class="n">city</span><span class="p">,</span> <span class="s2">"currency"</span><span class="p">:</span> <span class="n">CURRENCY</span><span class="p">[</span><span class="n">city</span><span class="p">],</span> <span class="s2">"variable"</span><span class="p">:</span> <span class="n">xcol</span><span class="p">,</span>
-                    <span class="s2">"n"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="s2">"rho"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">rho</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"p_value"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">p</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                    <span class="s2">"n"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="s2">"rho"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">rho</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"p_value"</span><span class="p">:</span> <span class="n">p</span><span class="p">,</span> <span class="s2">"p_display"</span><span class="p">:</span> <span class="n">fmt_p</span><span class="p">(</span><span class="n">p</span><span class="p">),</span>
                     <span class="s2">"effect"</span><span class="p">:</span> <span class="n">rho_strength</span><span class="p">(</span><span class="n">rho</span><span class="p">)})</span>
     <span class="k">return</span> <span class="n">out</span>
 
@@ -10150,15 +10177,18 @@ difference between <em>statistical</em> and <em>practical</em> significance.</p>
     <span class="n">med</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"room_type"</span><span class="p">)[</span><span class="s2">"review_scores_rating"</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">()</span>
     <span class="n">h4_rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
         <span class="s2">"city"</span><span class="p">:</span> <span class="n">city</span><span class="p">,</span> <span class="s2">"currency"</span><span class="p">:</span> <span class="n">CURRENCY</span><span class="p">[</span><span class="n">city</span><span class="p">],</span> <span class="s2">"n"</span><span class="p">:</span> <span class="n">n</span><span class="p">,</span> <span class="s2">"H"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
-        <span class="s2">"p_value"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">p</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"epsilon_squared"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">e2</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">"effect"</span><span class="p">:</span> <span class="n">eps_strength</span><span class="p">(</span><span class="n">e2</span><span class="p">),</span>
+        <span class="s2">"p_value"</span><span class="p">:</span> <span class="n">p</span><span class="p">,</span> <span class="s2">"p_display"</span><span class="p">:</span> <span class="n">fmt_p</span><span class="p">(</span><span class="n">p</span><span class="p">),</span> <span class="s2">"epsilon_squared"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">e2</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">"effect"</span><span class="p">:</span> <span class="n">eps_strength</span><span class="p">(</span><span class="n">e2</span><span class="p">),</span>
         <span class="s2">"median_rating_by_room"</span><span class="p">:</span> <span class="s2">" / "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
             <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">g</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">med</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">g</span><span class="p">,</span><span class="w"> </span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"Entire place"</span><span class="p">,</span> <span class="s2">"Private room"</span><span class="p">,</span> <span class="s2">"Hotel room"</span><span class="p">,</span> <span class="s2">"Shared room"</span><span class="p">]),</span>
+        <span class="s2">"median_rating_spread"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nanmax</span><span class="p">(</span><span class="n">med</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">())</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">nanmin</span><span class="p">(</span><span class="n">med</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">())),</span>
     <span class="p">})</span>
 <span class="n">h4_all</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">h4_rows</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"epsilon_squared"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="n">h4_all</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">TAB</span> <span class="o">/</span> <span class="s2">"h4_review_scores_by_room_type.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="n">display</span><span class="p">(</span><span class="n">h4_all</span><span class="p">)</span>
+<span class="n">spreads</span> <span class="o">=</span> <span class="n">h4_all</span><span class="p">[</span><span class="s2">"median_rating_spread"</span><span class="p">]</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Every city rejects H0 statistically, yet every effect size is negligible-to-small:"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"ratings differ by room type in principle, but by ~1 rating point in practice."</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"the four room-type MEDIAN ratings sit within </span><span class="si">{</span><span class="n">spreads</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">spreads</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">}</span><span class="s2"> points of each other "</span>
+      <span class="sa">f</span><span class="s2">"on a 0-100 scale (largest epsilon-squared </span><span class="si">{</span><span class="n">h4_all</span><span class="p">[</span><span class="s1">'epsilon_squared'</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">)."</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -10194,9 +10224,11 @@ difference between <em>statistical</em> and <em>practical</em> significance.</p>
 <th>n</th>
 <th>H</th>
 <th>p_value</th>
+<th>p_display</th>
 <th>epsilon_squared</th>
 <th>effect</th>
 <th>median_rating_by_room</th>
+<th>median_rating_spread</th>
 </tr>
 </thead>
 <tbody>
@@ -10206,10 +10238,12 @@ difference between <em>statistical</em> and <em>practical</em> significance.</p>
 <td>HKD</td>
 <td>3778</td>
 <td>88.1</td>
+<td>5.656158e-19</td>
 <td>5.66e-19</td>
 <td>0.0225</td>
 <td>small</td>
 <td>Entire place: 94 / Private room: 92 / Hotel ro...</td>
+<td>5</td>
 </tr>
 <tr>
 <th>3</th>
@@ -10217,10 +10251,12 @@ difference between <em>statistical</em> and <em>practical</em> significance.</p>
 <td>TRY</td>
 <td>11229</td>
 <td>161.6</td>
+<td>8.380919e-35</td>
 <td>8.38e-35</td>
 <td>0.0141</td>
 <td>small</td>
 <td>Entire place: 96 / Private room: 98 / Hotel ro...</td>
+<td>9</td>
 </tr>
 <tr>
 <th>7</th>
@@ -10228,10 +10264,12 @@ difference between <em>statistical</em> and <em>practical</em> significance.</p>
 <td>BRL</td>
 <td>16118</td>
 <td>152.9</td>
+<td>6.291219e-33</td>
 <td>6.29e-33</td>
 <td>0.0093</td>
 <td>negligible</td>
 <td>Entire place: 98 / Private room: 100 / Hotel r...</td>
+<td>4</td>
 </tr>
 <tr>
 <th>5</th>
@@ -10239,10 +10277,12 @@ difference between <em>statistical</em> and <em>practical</em> significance.</p>
 <td>USD</td>
 <td>26777</td>
 <td>173.1</td>
+<td>2.739403e-37</td>
 <td>2.74e-37</td>
 <td>0.0064</td>
 <td>negligible</td>
 <td>Entire place: 97 / Private room: 96 / Hotel ro...</td>
+<td>6</td>
 </tr>
 <tr>
 <th>4</th>
@@ -10250,10 +10290,12 @@ difference between <em>statistical</em> and <em>practical</em> significance.</p>
 <td>MXN</td>
 <td>14484</td>
 <td>92.0</td>
+<td>8.250312e-20</td>
 <td>8.25e-20</td>
 <td>0.0061</td>
 <td>negligible</td>
 <td>Entire place: 97 / Private room: 98 / Hotel ro...</td>
+<td>1</td>
 </tr>
 <tr>
 <th>8</th>
@@ -10261,10 +10303,12 @@ difference between <em>statistical</em> and <em>practical</em> significance.</p>
 <td>EUR</td>
 <td>20893</td>
 <td>66.6</td>
+<td>2.239568e-14</td>
 <td>2.24e-14</td>
 <td>0.0030</td>
 <td>negligible</td>
 <td>Entire place: 96 / Private room: 95 / Hotel ro...</td>
+<td>3</td>
 </tr>
 <tr>
 <th>9</th>
@@ -10272,10 +10316,12 @@ difference between <em>statistical</em> and <em>practical</em> significance.</p>
 <td>AUD</td>
 <td>22376</td>
 <td>65.2</td>
+<td>4.638541e-14</td>
 <td>4.64e-14</td>
 <td>0.0028</td>
 <td>negligible</td>
 <td>Entire place: 97 / Private room: 97 / Hotel ro...</td>
+<td>4</td>
 </tr>
 <tr>
 <th>0</th>
@@ -10283,10 +10329,12 @@ difference between <em>statistical</em> and <em>practical</em> significance.</p>
 <td>THB</td>
 <td>11181</td>
 <td>22.2</td>
+<td>6.012466e-05</td>
 <td>6.01e-05</td>
 <td>0.0017</td>
 <td>negligible</td>
 <td>Entire place: 96 / Private room: 96 / Hotel ro...</td>
+<td>2</td>
 </tr>
 <tr>
 <th>6</th>
@@ -10294,10 +10342,12 @@ difference between <em>statistical</em> and <em>practical</em> significance.</p>
 <td>EUR</td>
 <td>48036</td>
 <td>73.6</td>
+<td>7.360735e-16</td>
 <td>7.36e-16</td>
 <td>0.0015</td>
 <td>negligible</td>
 <td>Entire place: 95 / Private room: 96 / Hotel ro...</td>
+<td>3</td>
 </tr>
 <tr>
 <th>1</th>
@@ -10305,10 +10355,12 @@ difference between <em>statistical</em> and <em>practical</em> significance.</p>
 <td>ZAR</td>
 <td>13435</td>
 <td>15.0</td>
+<td>1.822750e-03</td>
 <td>1.82e-03</td>
 <td>0.0009</td>
 <td>negligible</td>
 <td>Entire place: 98 / Private room: 98 / Hotel ro...</td>
+<td>6</td>
 </tr>
 </tbody>
 </table>
@@ -10319,7 +10371,7 @@ difference between <em>statistical</em> and <em>practical</em> significance.</p>
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Every city rejects H0 statistically, yet every effect size is negligible-to-small:
-ratings differ by room type in principle, but by ~1 rating point in practice.
+the four room-type MEDIAN ratings sit within 1-9 points of each other on a 0-100 scale (largest epsilon-squared 0.0225).
 </pre>
 </div>
 </div>
@@ -10582,7 +10634,7 @@ of listings and host indicators for ~54–60%, so pairwise n is reported per cit
         <span class="n">s</span> <span class="o">=</span> <span class="n">sub</span><span class="p">[[</span><span class="n">xcol</span><span class="p">,</span> <span class="n">ycol</span><span class="p">]]</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
         <span class="n">rho</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">spearmanr</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="n">xcol</span><span class="p">],</span> <span class="n">s</span><span class="p">[</span><span class="n">ycol</span><span class="p">])</span>
         <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"city"</span><span class="p">:</span> <span class="n">city</span><span class="p">,</span> <span class="s2">"currency"</span><span class="p">:</span> <span class="n">CURRENCY</span><span class="p">[</span><span class="n">city</span><span class="p">],</span> <span class="s2">"pair"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">xcol</span><span class="si">}</span><span class="s2"> ~ </span><span class="si">{</span><span class="n">ycol</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
-                    <span class="s2">"n"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="s2">"rho"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">rho</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"p_value"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">p</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                    <span class="s2">"n"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="s2">"rho"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">rho</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"p_value"</span><span class="p">:</span> <span class="n">p</span><span class="p">,</span> <span class="s2">"p_display"</span><span class="p">:</span> <span class="n">fmt_p</span><span class="p">(</span><span class="n">p</span><span class="p">),</span>
                     <span class="s2">"effect"</span><span class="p">:</span> <span class="s2">"weak"</span> <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">rho</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.3</span> <span class="k">else</span> <span class="p">(</span><span class="s2">"moderate"</span> <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">rho</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.5</span> <span class="k">else</span> <span class="s2">"strong"</span><span class="p">)})</span>
     <span class="k">return</span> <span class="n">out</span>
 
@@ -10626,6 +10678,7 @@ of listings and host indicators for ~54–60%, so pairwise n is reported per cit
 <th>n</th>
 <th>rho</th>
 <th>p_value</th>
+<th>p_display</th>
 <th>effect</th>
 </tr>
 </thead>
@@ -10637,6 +10690,7 @@ of listings and host indicators for ~54–60%, so pairwise n is reported per cit
 <td>host_response_rate ~ review_scores_rating</td>
 <td>7771</td>
 <td>0.029</td>
+<td>1.193135e-02</td>
 <td>1.19e-02</td>
 <td>weak</td>
 </tr>
@@ -10647,6 +10701,7 @@ of listings and host indicators for ~54–60%, so pairwise n is reported per cit
 <td>host_response_rate ~ review_scores_rating</td>
 <td>10786</td>
 <td>0.111</td>
+<td>5.098992e-31</td>
 <td>5.10e-31</td>
 <td>weak</td>
 </tr>
@@ -10657,6 +10712,7 @@ of listings and host indicators for ~54–60%, so pairwise n is reported per cit
 <td>host_response_rate ~ review_scores_rating</td>
 <td>3174</td>
 <td>0.112</td>
+<td>2.322676e-10</td>
 <td>2.32e-10</td>
 <td>weak</td>
 </tr>
@@ -10667,6 +10723,7 @@ of listings and host indicators for ~54–60%, so pairwise n is reported per cit
 <td>host_response_rate ~ review_scores_rating</td>
 <td>9147</td>
 <td>0.097</td>
+<td>1.066222e-20</td>
 <td>1.07e-20</td>
 <td>weak</td>
 </tr>
@@ -10677,6 +10734,7 @@ of listings and host indicators for ~54–60%, so pairwise n is reported per cit
 <td>host_response_rate ~ review_scores_rating</td>
 <td>11619</td>
 <td>0.098</td>
+<td>2.568425e-26</td>
 <td>2.57e-26</td>
 <td>weak</td>
 </tr>
@@ -10687,6 +10745,7 @@ of listings and host indicators for ~54–60%, so pairwise n is reported per cit
 <td>host_response_rate ~ review_scores_rating</td>
 <td>13646</td>
 <td>0.116</td>
+<td>2.524776e-42</td>
 <td>2.52e-42</td>
 <td>weak</td>
 </tr>
@@ -10697,6 +10756,7 @@ of listings and host indicators for ~54–60%, so pairwise n is reported per cit
 <td>host_response_rate ~ review_scores_rating</td>
 <td>18442</td>
 <td>0.167</td>
+<td>1.091448e-115</td>
 <td>1.09e-115</td>
 <td>weak</td>
 </tr>
@@ -10707,6 +10767,7 @@ of listings and host indicators for ~54–60%, so pairwise n is reported per cit
 <td>host_response_rate ~ review_scores_rating</td>
 <td>13219</td>
 <td>0.057</td>
+<td>7.357779e-11</td>
 <td>7.36e-11</td>
 <td>weak</td>
 </tr>
@@ -10717,6 +10778,7 @@ of listings and host indicators for ~54–60%, so pairwise n is reported per cit
 <td>host_response_rate ~ review_scores_rating</td>
 <td>13199</td>
 <td>0.162</td>
+<td>1.879367e-78</td>
 <td>1.88e-78</td>
 <td>weak</td>
 </tr>
@@ -10727,6 +10789,7 @@ of listings and host indicators for ~54–60%, so pairwise n is reported per cit
 <td>host_response_rate ~ review_scores_rating</td>
 <td>10081</td>
 <td>0.095</td>
+<td>1.375580e-21</td>
 <td>1.38e-21</td>
 <td>weak</td>
 </tr>
@@ -10737,6 +10800,7 @@ of listings and host indicators for ~54–60%, so pairwise n is reported per cit
 <td>host_acceptance_rate ~ review_scores_rating</td>
 <td>8212</td>
 <td>0.035</td>
+<td>1.415539e-03</td>
 <td>1.42e-03</td>
 <td>weak</td>
 </tr>
@@ -10747,6 +10811,7 @@ of listings and host indicators for ~54–60%, so pairwise n is reported per cit
 <td>host_acceptance_rate ~ review_scores_rating</td>
 <td>11189</td>
 <td>-0.016</td>
+<td>8.139321e-02</td>
 <td>8.14e-02</td>
 <td>weak</td>
 </tr>
@@ -10757,6 +10822,7 @@ of listings and host indicators for ~54–60%, so pairwise n is reported per cit
 <td>host_acceptance_rate ~ review_scores_rating</td>
 <td>2925</td>
 <td>-0.074</td>
+<td>6.558352e-05</td>
 <td>6.56e-05</td>
 <td>weak</td>
 </tr>
@@ -10767,6 +10833,7 @@ of listings and host indicators for ~54–60%, so pairwise n is reported per cit
 <td>host_acceptance_rate ~ review_scores_rating</td>
 <td>9241</td>
 <td>-0.071</td>
+<td>8.020936e-12</td>
 <td>8.02e-12</td>
 <td>weak</td>
 </tr>
@@ -10777,6 +10844,7 @@ of listings and host indicators for ~54–60%, so pairwise n is reported per cit
 <td>host_acceptance_rate ~ review_scores_rating</td>
 <td>12534</td>
 <td>0.002</td>
+<td>8.034517e-01</td>
 <td>8.03e-01</td>
 <td>weak</td>
 </tr>
@@ -10787,6 +10855,7 @@ of listings and host indicators for ~54–60%, so pairwise n is reported per cit
 <td>host_acceptance_rate ~ review_scores_rating</td>
 <td>17317</td>
 <td>-0.034</td>
+<td>7.187204e-06</td>
 <td>7.19e-06</td>
 <td>weak</td>
 </tr>
@@ -10797,6 +10866,7 @@ of listings and host indicators for ~54–60%, so pairwise n is reported per cit
 <td>host_acceptance_rate ~ review_scores_rating</td>
 <td>26319</td>
 <td>-0.013</td>
+<td>3.363010e-02</td>
 <td>3.36e-02</td>
 <td>weak</td>
 </tr>
@@ -10807,6 +10877,7 @@ of listings and host indicators for ~54–60%, so pairwise n is reported per cit
 <td>host_acceptance_rate ~ review_scores_rating</td>
 <td>12837</td>
 <td>0.027</td>
+<td>1.984018e-03</td>
 <td>1.98e-03</td>
 <td>weak</td>
 </tr>
@@ -10817,6 +10888,7 @@ of listings and host indicators for ~54–60%, so pairwise n is reported per cit
 <td>host_acceptance_rate ~ review_scores_rating</td>
 <td>16329</td>
 <td>0.080</td>
+<td>7.081888e-25</td>
 <td>7.08e-25</td>
 <td>weak</td>
 </tr>
@@ -10827,6 +10899,7 @@ of listings and host indicators for ~54–60%, so pairwise n is reported per cit
 <td>host_acceptance_rate ~ review_scores_rating</td>
 <td>12092</td>
 <td>-0.021</td>
+<td>2.212212e-02</td>
 <td>2.21e-02</td>
 <td>weak</td>
 </tr>
@@ -10912,7 +10985,7 @@ trimmed ones so that any change of effect-size band is visible rather than impli
         <span class="s2">"city"</span><span class="p">:</span> <span class="n">city</span><span class="p">,</span> <span class="s2">"currency"</span><span class="p">:</span> <span class="n">CURRENCY</span><span class="p">[</span><span class="n">city</span><span class="p">],</span>
         <span class="s2">"n_full"</span><span class="p">:</span> <span class="n">n_full</span><span class="p">,</span> <span class="s2">"n_trimmed"</span><span class="p">:</span> <span class="n">n_trim</span><span class="p">,</span>
         <span class="s2">"H_full"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">h_full</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"H_trimmed"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
-        <span class="s2">"p_trimmed"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">p</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="s2">"p_trimmed"</span><span class="p">:</span> <span class="n">p</span><span class="p">,</span> <span class="s2">"p_display"</span><span class="p">:</span> <span class="n">fmt_p</span><span class="p">(</span><span class="n">p</span><span class="p">),</span>
         <span class="s2">"eps2_full"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">e2_full</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">"eps2_trimmed"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">e2_trim</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
         <span class="s2">"effect_full"</span><span class="p">:</span> <span class="n">eps_strength</span><span class="p">(</span><span class="n">e2_full</span><span class="p">),</span> <span class="s2">"effect_trimmed"</span><span class="p">:</span> <span class="n">eps_strength</span><span class="p">(</span><span class="n">e2_trim</span><span class="p">),</span>
         <span class="s2">"rho_accommodates_full"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">rho_full</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
@@ -10968,6 +11041,7 @@ trimmed ones so that any change of effect-size band is visible rather than impli
 <th>H_full</th>
 <th>H_trimmed</th>
 <th>p_trimmed</th>
+<th>p_display</th>
 <th>eps2_full</th>
 <th>eps2_trimmed</th>
 <th>effect_full</th>
@@ -10987,7 +11061,8 @@ trimmed ones so that any change of effect-size band is visible rather than impli
 <td>31805</td>
 <td>14359.6</td>
 <td>13679.8</td>
-<td>0.00e+00</td>
+<td>0.000000e+00</td>
+<td>&lt; 0.001</td>
 <td>0.4270</td>
 <td>0.4301</td>
 <td>large</td>
@@ -11005,7 +11080,8 @@ trimmed ones so that any change of effect-size band is visible rather than impli
 <td>35777</td>
 <td>15303.2</td>
 <td>15103.4</td>
-<td>0.00e+00</td>
+<td>0.000000e+00</td>
+<td>&lt; 0.001</td>
 <td>0.4137</td>
 <td>0.4221</td>
 <td>large</td>
@@ -11023,7 +11099,8 @@ trimmed ones so that any change of effect-size band is visible rather than impli
 <td>19308</td>
 <td>6586.4</td>
 <td>6666.4</td>
-<td>0.00e+00</td>
+<td>0.000000e+00</td>
+<td>&lt; 0.001</td>
 <td>0.3283</td>
 <td>0.3452</td>
 <td>large</td>
@@ -11041,7 +11118,8 @@ trimmed ones so that any change of effect-size band is visible rather than impli
 <td>6789</td>
 <td>1889.3</td>
 <td>1890.9</td>
-<td>0.00e+00</td>
+<td>0.000000e+00</td>
+<td>&lt; 0.001</td>
 <td>0.2663</td>
 <td>0.2782</td>
 <td>large</td>
@@ -11059,7 +11137,8 @@ trimmed ones so that any change of effect-size band is visible rather than impli
 <td>23519</td>
 <td>5308.3</td>
 <td>5228.0</td>
-<td>0.00e+00</td>
+<td>0.000000e+00</td>
+<td>&lt; 0.001</td>
 <td>0.2164</td>
 <td>0.2222</td>
 <td>large</td>
@@ -11077,7 +11156,8 @@ trimmed ones so that any change of effect-size band is visible rather than impli
 <td>26523</td>
 <td>4243.5</td>
 <td>4176.8</td>
-<td>0.00e+00</td>
+<td>0.000000e+00</td>
+<td>&lt; 0.001</td>
 <td>0.1534</td>
 <td>0.1574</td>
 <td>large</td>
@@ -11095,7 +11175,8 @@ trimmed ones so that any change of effect-size band is visible rather than impli
 <td>25097</td>
 <td>4062.9</td>
 <td>3750.0</td>
-<td>0.00e+00</td>
+<td>0.000000e+00</td>
+<td>&lt; 0.001</td>
 <td>0.1526</td>
 <td>0.1493</td>
 <td>large</td>
@@ -11113,7 +11194,8 @@ trimmed ones so that any change of effect-size band is visible rather than impli
 <td>17922</td>
 <td>2689.3</td>
 <td>2437.5</td>
-<td>0.00e+00</td>
+<td>0.000000e+00</td>
+<td>&lt; 0.001</td>
 <td>0.1408</td>
 <td>0.1359</td>
 <td>large</td>
@@ -11131,7 +11213,8 @@ trimmed ones so that any change of effect-size band is visible rather than impli
 <td>62233</td>
 <td>5339.0</td>
 <td>5154.6</td>
-<td>0.00e+00</td>
+<td>0.000000e+00</td>
+<td>&lt; 0.001</td>
 <td>0.0826</td>
 <td>0.0828</td>
 <td>medium</td>
@@ -11149,6 +11232,7 @@ trimmed ones so that any change of effect-size band is visible rather than impli
 <td>18441</td>
 <td>933.0</td>
 <td>991.6</td>
+<td>1.211178e-214</td>
 <td>1.21e-214</td>
 <td>0.0480</td>
 <td>0.0536</td>
@@ -11358,19 +11442,19 @@ Maximum                           : 891
     <span class="k">for</span> <span class="n">city</span><span class="p">,</span> <span class="n">sub</span> <span class="ow">in</span> <span class="n">m</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"city"</span><span class="p">):</span>
         <span class="n">rho</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">spearmanr</span><span class="p">(</span><span class="n">sub</span><span class="p">[</span><span class="s2">"review_count"</span><span class="p">],</span> <span class="n">sub</span><span class="p">[</span><span class="s2">"review_scores_rating"</span><span class="p">])</span>
         <span class="n">h3_rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"city"</span><span class="p">:</span> <span class="n">city</span><span class="p">,</span> <span class="s2">"currency"</span><span class="p">:</span> <span class="n">CURRENCY</span><span class="p">[</span><span class="n">city</span><span class="p">],</span> <span class="s2">"n"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">sub</span><span class="p">),</span>
-                        <span class="s2">"rho"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">rho</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"p_value"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">p</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                        <span class="s2">"rho"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">rho</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"p_value"</span><span class="p">:</span> <span class="n">p</span><span class="p">,</span> <span class="s2">"p_display"</span><span class="p">:</span> <span class="n">fmt_p</span><span class="p">(</span><span class="n">p</span><span class="p">),</span>
                         <span class="s2">"effect"</span><span class="p">:</span> <span class="s2">"weak"</span> <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">rho</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.3</span> <span class="k">else</span> <span class="p">(</span><span class="s2">"moderate"</span> <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">rho</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.5</span> <span class="k">else</span> <span class="s2">"strong"</span><span class="p">)})</span>
     <span class="n">h3</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">h3_rows</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"rho"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
     <span class="n">h3</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">TAB</span> <span class="o">/</span> <span class="s2">"h3_review_activity_vs_score.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
     <span class="n">display</span><span class="p">(</span><span class="n">h3</span><span class="p">)</span>
 
     <span class="n">rho_all</span><span class="p">,</span> <span class="n">p_all</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">spearmanr</span><span class="p">(</span><span class="n">m</span><span class="p">[</span><span class="s2">"review_count"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"review_scores_rating"</span><span class="p">])</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"All cities pooled: rho=</span><span class="si">{</span><span class="n">rho_all</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> (p=</span><span class="si">{</span><span class="n">p_all</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">), n=</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">m</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"All cities pooled: rho=</span><span class="si">{</span><span class="n">rho_all</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> (p=</span><span class="si">{</span><span class="n">fmt_p</span><span class="p">(</span><span class="n">p_all</span><span class="p">)</span><span class="si">}</span><span class="s2">), n=</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">m</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"Interpret with care: a listing's rating is an aggregate of its reviews, so the two are"</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"mechanically linked; this is not evidence that more reviews cause a higher rating."</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"structurally linked; this is not evidence that more reviews cause a higher rating."</span><span class="p">)</span>
 <span class="k">else</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"H3 DEFERRED: full Reviews.csv (5,373,143 rows) is required."</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"Reporting a review-count/score correlation on 19.5</span><span class="si">% o</span><span class="s2">f reviews would be biased."</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"H3 NOT RUN: the complete Reviews.csv (5,373,143 rows) is required."</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Reporting a review-count/score correlation on a truncated extract would be biased."</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -11406,6 +11490,7 @@ Maximum                           : 891
 <th>n</th>
 <th>rho</th>
 <th>p_value</th>
+<th>p_display</th>
 <th>effect</th>
 </tr>
 </thead>
@@ -11416,6 +11501,7 @@ Maximum                           : 891
 <td>HKD</td>
 <td>3778</td>
 <td>-0.032</td>
+<td>4.644106e-02</td>
 <td>4.64e-02</td>
 <td>weak</td>
 </tr>
@@ -11425,6 +11511,7 @@ Maximum                           : 891
 <td>EUR</td>
 <td>20892</td>
 <td>-0.128</td>
+<td>1.246506e-76</td>
 <td>1.25e-76</td>
 <td>weak</td>
 </tr>
@@ -11434,7 +11521,8 @@ Maximum                           : 891
 <td>EUR</td>
 <td>48036</td>
 <td>-0.181</td>
-<td>0.00e+00</td>
+<td>0.000000e+00</td>
+<td>&lt; 0.001</td>
 <td>weak</td>
 </tr>
 <tr>
@@ -11443,6 +11531,7 @@ Maximum                           : 891
 <td>TRY</td>
 <td>11229</td>
 <td>-0.193</td>
+<td>2.395416e-94</td>
 <td>2.40e-94</td>
 <td>weak</td>
 </tr>
@@ -11452,6 +11541,7 @@ Maximum                           : 891
 <td>ZAR</td>
 <td>13435</td>
 <td>-0.199</td>
+<td>9.221922e-120</td>
 <td>9.22e-120</td>
 <td>weak</td>
 </tr>
@@ -11461,6 +11551,7 @@ Maximum                           : 891
 <td>THB</td>
 <td>11181</td>
 <td>-0.201</td>
+<td>1.389824e-102</td>
 <td>1.39e-102</td>
 <td>weak</td>
 </tr>
@@ -11470,6 +11561,7 @@ Maximum                           : 891
 <td>AUD</td>
 <td>22376</td>
 <td>-0.208</td>
+<td>1.774140e-217</td>
 <td>1.77e-217</td>
 <td>weak</td>
 </tr>
@@ -11479,7 +11571,8 @@ Maximum                           : 891
 <td>USD</td>
 <td>26777</td>
 <td>-0.228</td>
-<td>0.00e+00</td>
+<td>0.000000e+00</td>
+<td>&lt; 0.001</td>
 <td>weak</td>
 </tr>
 <tr>
@@ -11488,6 +11581,7 @@ Maximum                           : 891
 <td>MXN</td>
 <td>14484</td>
 <td>-0.253</td>
+<td>7.528668e-210</td>
 <td>7.53e-210</td>
 <td>weak</td>
 </tr>
@@ -11497,6 +11591,7 @@ Maximum                           : 891
 <td>BRL</td>
 <td>16118</td>
 <td>-0.279</td>
+<td>4.232280e-286</td>
 <td>4.23e-286</td>
 <td>weak</td>
 </tr>
@@ -11508,9 +11603,9 @@ Maximum                           : 891
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>All cities pooled: rho=-0.205 (p=0.00e+00), n=188,306
+<pre>All cities pooled: rho=-0.205 (p=&lt; 0.001), n=188,306
 Interpret with care: a listing's rating is an aggregate of its reviews, so the two are
-mechanically linked; this is not evidence that more reviews cause a higher rating.
+structurally linked; this is not evidence that more reviews cause a higher rating.
 </pre>
 </div>
 </div>
@@ -11526,14 +11621,16 @@ mechanically linked; this is not evidence that more reviews cause a higher ratin
 <h2 id="7-%C2%B7-What-the-results-show-%E2%80%94-and-what-they-cannot-establish">7 · What the results show — and what they cannot establish<a class="anchor-link" href="#7-%C2%B7-What-the-results-show-%E2%80%94-and-what-they-cannot-establish">¶</a></h2><p><strong>Shown:</strong> within each city, advertised price differs across room types, with effect sizes ranging
 from medium-to-large (Paris, ε²≈0.08; Cape Town, ε²≈0.14) to large (New York, ε²≈0.41; Sydney, ε²≈0.43);
 capacity and bedrooms are positively associated with price across all ten cities; listing-level review
-scores differ by room type in every city but only negligibly-to-smallly in practice (ε² ≤ 0.02);
+scores differ by room type in every city but only negligibly-to-smallly in practice (ε² ≤ 0.023,
+and the room-type median ratings fall within 1-9 points of each other on a 0-100 scale);
 host response rate is weakly but consistently associated with review score (ρ 0.03–0.17); review
 activity is associated with review score only weakly (see §6); extreme prices do not overturn any
-conclusion.</p>
+conclusion, though three effect-size bands shift at the margin in the 10-city sensitivity check.</p>
 <p><strong>Not shown:</strong> actual revenue, occupancy, profitability or guest satisfaction; cross-city price
 levels (currencies differ); causation (e.g. that more bedrooms <em>cause</em> higher price); district-level
-patterns (district is 87% missing); any causal reading of the review-activity/score link, which is
-mechanically entangled because a rating <em>is</em> an aggregate of reviews.</p>
+patterns (district is 87% missing); any causal reading of the review-activity/score link. Aggregation is a
+plausible explanation for that link - a rating <em>is</em> an aggregate of reviews - but how much it explains
+was not tested here.</p>
 </div>
 </div>
 </div>

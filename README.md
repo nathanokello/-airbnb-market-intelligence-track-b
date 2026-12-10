@@ -105,12 +105,13 @@ A pre-rendered HTML copy is at `reports/01_airbnb_trackB.html`.
 
 - **Room type separates price in all 10 cities** (Kruskal–Wallis, p < 0.001). Practical effect size
   ranges from small (Bangkok ε²=0.05) and medium (Paris ε²=0.08) to large (New York 0.41, Sydney 0.43).
-- **Capacity is a consistent pricing anchor**: Spearman ρ for `accommodates` 0.31–0.68 and for
-  `bedrooms` 0.37–0.67 across cities.
+- **Capacity is moderately to strongly associated with advertised price in every city**: Spearman ρ
+  for `accommodates` 0.31–0.68 and for `bedrooms` 0.37–0.67 across cities.
 - **Room-type ordering is market-specific** — Cape Town and Bangkok do not follow the Paris/New York
   pattern, so city-level generalisations are unsafe.
-- **Ratings barely differ by room type**: significant in all 10 cities, but ε² ≤ 0.02 — about one
-  rating point in practice. A textbook "statistically significant, practically negligible" result.
+- **Ratings barely differ by room type**: significant in all 10 cities, but ε² ≤ 0.023 — the four
+  room-type median ratings fall within 1–9 points of each other on a 0–100 scale. A textbook
+  "statistically significant, practically negligible" result.
 - **Host response rate is weakly linked to ratings** (ρ 0.03–0.17, consistent direction);
   **host acceptance rate shows no measurable relationship** (null finding, ρ −0.07 to +0.08).
 - **Robust to extremes**: removing per-city `Q3 + 3·IQR` outliers in **all 10 cities** leaves every
@@ -118,8 +119,9 @@ A pre-rendered HTML copy is at `reports/01_airbnb_trackB.html`.
   move at the margin: Cape Town's ε² drops from large to medium (0.141 → 0.136), and the capacity
   ρ band drops one step in Istanbul, Rio de Janeiro and Bangkok.
 - **Review activity is weakly *negatively* associated with ratings** (ρ −0.03 to −0.28 across all 10
-  cities; pooled ρ = −0.205). Because a listing's rating is an aggregate of its reviews, this is
-  largely mechanical — review count is a popularity/age indicator, not a quality indicator.
+  cities; pooled ρ = −0.205). One plausible explanation, not tested here, is aggregation: a listing's
+  rating is an average of its own reviews, so a low average can be pulled down as reviews accumulate.
+  The association is not evidence that more reviews cause a lower rating.
 - **Complete dataset used**: the first supplied `Reviews.csv` copy was truncated (1,048,575 rows) and
   **non-randomly** so (9.2% coverage on high-`listing_id` listings); the complete 5,373,143-row file
   was recovered from the original archive and re-verified before any review analysis was run.

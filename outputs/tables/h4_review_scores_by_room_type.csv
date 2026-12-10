@@ -1,11 +1,11 @@
-city,currency,n,H,p_value,epsilon_squared,effect,median_rating_by_room
-Hong Kong,HKD,3778,88.1,5.66e-19,0.0225,small,Entire place: 94 / Private room: 92 / Hotel room: 90 / Shared room: 95
-Istanbul,TRY,11229,161.6,8.38e-35,0.0141,small,Entire place: 96 / Private room: 98 / Hotel room: 91 / Shared room: 100
-Rio de Janeiro,BRL,16118,152.9,6.29e-33,0.0093,negligible,Entire place: 98 / Private room: 100 / Hotel room: 96 / Shared room: 100
-New York,USD,26777,173.1,2.74e-37,0.0064,negligible,Entire place: 97 / Private room: 96 / Hotel room: 91 / Shared room: 95
-Mexico City,MXN,14484,92.0,8.25e-20,0.0061,negligible,Entire place: 97 / Private room: 98 / Hotel room: 97 / Shared room: 97
-Rome,EUR,20893,66.6,2.24e-14,0.003,negligible,Entire place: 96 / Private room: 95 / Hotel room: 94 / Shared room: 93
-Sydney,AUD,22376,65.2,4.64e-14,0.0028,negligible,Entire place: 97 / Private room: 97 / Hotel room: 93 / Shared room: 93
-Bangkok,THB,11181,22.2,6.01e-05,0.0017,negligible,Entire place: 96 / Private room: 96 / Hotel room: 95 / Shared room: 97
-Paris,EUR,48036,73.6,7.36e-16,0.0015,negligible,Entire place: 95 / Private room: 96 / Hotel room: 94 / Shared room: 93
-Cape Town,ZAR,13435,15.0,1.82e-03,0.0009,negligible,Entire place: 98 / Private room: 98 / Hotel room: 97 / Shared room: 92
+city,currency,n,H,p_value,p_display,epsilon_squared,effect,median_rating_by_room,median_rating_spread
+Hong Kong,HKD,3778,88.1,5.65615816348806e-19,5.66e-19,0.0225,small,Entire place: 94 / Private room: 92 / Hotel room: 90 / Shared room: 95,5
+Istanbul,TRY,11229,161.6,8.380918990620004e-35,8.38e-35,0.0141,small,Entire place: 96 / Private room: 98 / Hotel room: 91 / Shared room: 100,9
+Rio de Janeiro,BRL,16118,152.9,6.291219391805634e-33,6.29e-33,0.0093,negligible,Entire place: 98 / Private room: 100 / Hotel room: 96 / Shared room: 100,4
+New York,USD,26777,173.1,2.739403367360798e-37,2.74e-37,0.0064,negligible,Entire place: 97 / Private room: 96 / Hotel room: 91 / Shared room: 95,6
+Mexico City,MXN,14484,92.0,8.250311778427688e-20,8.25e-20,0.0061,negligible,Entire place: 97 / Private room: 98 / Hotel room: 97 / Shared room: 97,1
+Rome,EUR,20893,66.6,2.2395677852938937e-14,2.24e-14,0.003,negligible,Entire place: 96 / Private room: 95 / Hotel room: 94 / Shared room: 93,3
+Sydney,AUD,22376,65.2,4.638541433267593e-14,4.64e-14,0.0028,negligible,Entire place: 97 / Private room: 97 / Hotel room: 93 / Shared room: 93,4
+Bangkok,THB,11181,22.2,6.012466306588336e-05,6.01e-05,0.0017,negligible,Entire place: 96 / Private room: 96 / Hotel room: 95 / Shared room: 97,2
+Paris,EUR,48036,73.6,7.360734840503089e-16,7.36e-16,0.0015,negligible,Entire place: 95 / Private room: 96 / Hotel room: 94 / Shared room: 93,3
+Cape Town,ZAR,13435,15.0,0.0018227498860566608,1.82e-03,0.0009,negligible,Entire place: 98 / Private room: 98 / Hotel room: 97 / Shared room: 92,6

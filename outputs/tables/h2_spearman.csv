@@ -1,21 +1,21 @@
-city,currency,variable,n,rho,p_value,effect
-Bangkok,THB,accommodates,19360,0.313,0.00e+00,moderate
-Cape Town,ZAR,accommodates,19086,0.671,0.00e+00,strong
-Hong Kong,HKD,accommodates,7087,0.513,0.00e+00,strong
-Istanbul,TRY,accommodates,24517,0.506,0.00e+00,strong
-Mexico City,MXN,accommodates,20058,0.557,0.00e+00,strong
-New York,USD,accommodates,36984,0.554,0.00e+00,strong
-Paris,EUR,accommodates,64628,0.529,0.00e+00,strong
-Rio de Janeiro,BRL,accommodates,26608,0.518,0.00e+00,strong
-Rome,EUR,accommodates,27641,0.494,0.00e+00,moderate
-Sydney,AUD,accommodates,33630,0.68,0.00e+00,strong
-Bangkok,THB,bedrooms,17219,0.431,0.00e+00,moderate
-Cape Town,ZAR,bedrooms,17707,0.669,0.00e+00,strong
-Hong Kong,HKD,bedrooms,5857,0.488,0.00e+00,moderate
-Istanbul,TRY,bedrooms,22485,0.372,0.00e+00,moderate
-Mexico City,MXN,bedrooms,19256,0.467,0.00e+00,moderate
-New York,USD,bedrooms,33404,0.455,0.00e+00,moderate
-Paris,EUR,bedrooms,51286,0.485,0.00e+00,moderate
-Rio de Janeiro,BRL,bedrooms,24869,0.57,0.00e+00,strong
-Rome,EUR,bedrooms,26773,0.437,0.00e+00,moderate
-Sydney,AUD,bedrooms,31421,0.651,0.00e+00,strong
+city,currency,variable,n,rho,p_value,p_display,effect
+Bangkok,THB,accommodates,19360,0.313,0.0,< 0.001,moderate
+Cape Town,ZAR,accommodates,19086,0.671,0.0,< 0.001,strong
+Hong Kong,HKD,accommodates,7087,0.513,0.0,< 0.001,strong
+Istanbul,TRY,accommodates,24517,0.506,0.0,< 0.001,strong
+Mexico City,MXN,accommodates,20058,0.557,0.0,< 0.001,strong
+New York,USD,accommodates,36984,0.554,0.0,< 0.001,strong
+Paris,EUR,accommodates,64628,0.529,0.0,< 0.001,strong
+Rio de Janeiro,BRL,accommodates,26608,0.518,0.0,< 0.001,strong
+Rome,EUR,accommodates,27641,0.494,0.0,< 0.001,moderate
+Sydney,AUD,accommodates,33630,0.68,0.0,< 0.001,strong
+Bangkok,THB,bedrooms,17219,0.431,0.0,< 0.001,moderate
+Cape Town,ZAR,bedrooms,17707,0.669,0.0,< 0.001,strong
+Hong Kong,HKD,bedrooms,5857,0.488,0.0,< 0.001,moderate
+Istanbul,TRY,bedrooms,22485,0.372,0.0,< 0.001,moderate
+Mexico City,MXN,bedrooms,19256,0.467,0.0,< 0.001,moderate
+New York,USD,bedrooms,33404,0.455,0.0,< 0.001,moderate
+Paris,EUR,bedrooms,51286,0.485,0.0,< 0.001,moderate
+Rio de Janeiro,BRL,bedrooms,24869,0.57,0.0,< 0.001,strong
+Rome,EUR,bedrooms,26773,0.437,0.0,< 0.001,moderate
+Sydney,AUD,bedrooms,31421,0.651,0.0,< 0.001,strong

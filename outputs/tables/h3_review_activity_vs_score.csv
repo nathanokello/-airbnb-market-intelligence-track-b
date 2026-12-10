@@ -1,11 +1,11 @@
-city,currency,n,rho,p_value,effect
-Hong Kong,HKD,3778,-0.032,4.64e-02,weak
-Rome,EUR,20892,-0.128,1.25e-76,weak
-Paris,EUR,48036,-0.181,0.00e+00,weak
-Istanbul,TRY,11229,-0.193,2.40e-94,weak
-Cape Town,ZAR,13435,-0.199,9.22e-120,weak
-Bangkok,THB,11181,-0.201,1.39e-102,weak
-Sydney,AUD,22376,-0.208,1.77e-217,weak
-New York,USD,26777,-0.228,0.00e+00,weak
-Mexico City,MXN,14484,-0.253,7.53e-210,weak
-Rio de Janeiro,BRL,16118,-0.279,4.23e-286,weak
+city,currency,n,rho,p_value,p_display,effect
+Hong Kong,HKD,3778,-0.032,0.04644106482886223,4.64e-02,weak
+Rome,EUR,20892,-0.128,1.246505621160066e-76,1.25e-76,weak
+Paris,EUR,48036,-0.181,0.0,< 0.001,weak
+Istanbul,TRY,11229,-0.193,2.3954160586628883e-94,2.40e-94,weak
+Cape Town,ZAR,13435,-0.199,9.221921866933675e-120,9.22e-120,weak
+Bangkok,THB,11181,-0.201,1.3898240783617814e-102,1.39e-102,weak
+Sydney,AUD,22376,-0.208,1.7741400294803812e-217,1.77e-217,weak
+New York,USD,26777,-0.228,0.0,< 0.001,weak
+Mexico City,MXN,14484,-0.253,7.52866811098433e-210,7.53e-210,weak
+Rio de Janeiro,BRL,16118,-0.279,4.232280027568828e-286,4.23e-286,weak

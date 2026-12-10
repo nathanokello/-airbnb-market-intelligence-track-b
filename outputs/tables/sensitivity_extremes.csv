@@ -1,11 +1,11 @@
-city,currency,n_full,n_trimmed,H_full,H_trimmed,p_trimmed,eps2_full,eps2_trimmed,effect_full,effect_trimmed,rho_accommodates_full,rho_accommodates_trimmed,rho_effect_full,rho_effect_trimmed
-Sydney,AUD,33630,31805,14359.6,13679.8,0.00e+00,0.427,0.4301,large,large,0.68,0.647,strong,strong
-New York,USD,36984,35777,15303.2,15103.4,0.00e+00,0.4137,0.4221,large,large,0.554,0.537,strong,strong
-Mexico City,MXN,20058,19308,6586.4,6666.4,0.00e+00,0.3283,0.3452,large,large,0.557,0.551,strong,strong
-Hong Kong,HKD,7087,6789,1889.3,1890.9,0.00e+00,0.2663,0.2782,large,large,0.513,0.507,strong,strong
-Istanbul,TRY,24517,23519,5308.3,5228.0,0.00e+00,0.2164,0.2222,large,large,0.506,0.493,strong,moderate
-Rome,EUR,27641,26523,4243.5,4176.8,0.00e+00,0.1534,0.1574,large,large,0.494,0.482,moderate,moderate
-Rio de Janeiro,BRL,26608,25097,4062.9,3750.0,0.00e+00,0.1526,0.1493,large,large,0.518,0.483,strong,moderate
-Cape Town,ZAR,19086,17922,2689.3,2437.5,0.00e+00,0.1408,0.1359,large,medium,0.671,0.627,strong,strong
-Paris,EUR,64628,62233,5339.0,5154.6,0.00e+00,0.0826,0.0828,medium,medium,0.529,0.507,strong,strong
-Bangkok,THB,19360,18441,933.0,991.6,1.21e-214,0.048,0.0536,small,small,0.313,0.28,moderate,small
+city,currency,n_full,n_trimmed,H_full,H_trimmed,p_trimmed,p_display,eps2_full,eps2_trimmed,effect_full,effect_trimmed,rho_accommodates_full,rho_accommodates_trimmed,rho_effect_full,rho_effect_trimmed
+Sydney,AUD,33630,31805,14359.6,13679.8,0.0,< 0.001,0.427,0.4301,large,large,0.68,0.647,strong,strong
+New York,USD,36984,35777,15303.2,15103.4,0.0,< 0.001,0.4137,0.4221,large,large,0.554,0.537,strong,strong
+Mexico City,MXN,20058,19308,6586.4,6666.4,0.0,< 0.001,0.3283,0.3452,large,large,0.557,0.551,strong,strong
+Hong Kong,HKD,7087,6789,1889.3,1890.9,0.0,< 0.001,0.2663,0.2782,large,large,0.513,0.507,strong,strong
+Istanbul,TRY,24517,23519,5308.3,5228.0,0.0,< 0.001,0.2164,0.2222,large,large,0.506,0.493,strong,moderate
+Rome,EUR,27641,26523,4243.5,4176.8,0.0,< 0.001,0.1534,0.1574,large,large,0.494,0.482,moderate,moderate
+Rio de Janeiro,BRL,26608,25097,4062.9,3750.0,0.0,< 0.001,0.1526,0.1493,large,large,0.518,0.483,strong,moderate
+Cape Town,ZAR,19086,17922,2689.3,2437.5,0.0,< 0.001,0.1408,0.1359,large,medium,0.671,0.627,strong,strong
+Paris,EUR,64628,62233,5339.0,5154.6,0.0,< 0.001,0.0826,0.0828,medium,medium,0.529,0.507,strong,strong
+Bangkok,THB,19360,18441,933.0,991.6,1.2111775330007796e-214,1.21e-214,0.048,0.0536,small,small,0.313,0.28,moderate,small

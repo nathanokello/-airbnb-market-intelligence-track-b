@@ -161,6 +161,11 @@ minor. Every result below is reported with its effect size.
 **Multiple testing.** Dunn's pairwise comparisons are Bonferroni-corrected
 (α = 0.05 / number of pairs).
 
+**Reporting p-values.** At these sample sizes most p-values underflow float64 and are exactly `0.0`
+in the exported numeric `p_value` column. Such values are displayed as **`< 0.001`** (column
+`p_display` in `outputs/tables/*.csv`); the exact numeric values, including the underflowed zeros,
+are kept alongside them.
+
 ---
 
 ## 6. Results and interpretations
@@ -200,10 +205,10 @@ Spearman ρ is positive and significant in every city for both variables:
 | `accommodates` | 0.31 – 0.68 | Bangkok (0.31) | Sydney (0.68) |
 | `bedrooms` | 0.37 – 0.67 | Istanbul (0.37) | Cape Town (0.67) |
 
-**Interpretation.** Capacity is a consistent, moderate-to-strong predictor of advertised price. The
-association is stronger in Sydney, Cape Town and Mexico City and weaker in Bangkok and Istanbul —
-markets where low-price, high-capacity listings are more common. This is a monotonic association,
-not proof that adding a bedroom raises price by any fixed amount.
+**Interpretation.** Capacity is **moderately to strongly associated with advertised price in every
+city**. The association is strongest in Sydney, Cape Town and Mexico City and weakest in Bangkok and
+Istanbul — markets where low-price, high-capacity listings are more common. This is a monotonic
+association, not proof that adding a bedroom raises price by any fixed amount.
 
 ### H3 — Review activity and review score
 
@@ -216,20 +221,20 @@ every city**:
 |---|---:|---:|---|
 | Hong Kong | 3,778 | −0.032 | 4.6e-02 |
 | Rome | 20,892 | −0.128 | 1.3e-76 |
-| Paris | 48,036 | −0.181 | < 1e-300 |
+| Paris | 48,036 | −0.181 | < 0.001 |
 | Istanbul | 11,229 | −0.193 | 2.4e-94 |
 | Cape Town | 13,435 | −0.199 | 9.2e-120 |
 | Bangkok | 11,181 | −0.201 | 1.4e-102 |
 | Sydney | 22,376 | −0.208 | 1.8e-217 |
-| New York | 26,777 | −0.228 | < 1e-300 |
+| New York | 26,777 | −0.228 | < 0.001 |
 | Mexico City | 14,484 | −0.253 | 7.5e-210 |
 | Rio de Janeiro | 16,118 | −0.279 | 4.2e-286 |
 
-Pooled across cities: **ρ = −0.205** (n = 188,306, p < 1e-300).
+Pooled across cities: **ρ = −0.205** (n = 188,306, p < 0.001).
 
 **Interpretation.** More reviews go with a *slightly lower* average rating, not a higher one, and
-the effect is small everywhere (|ρ| ≤ 0.28). Two mechanisms are consistent with this, and they
-cannot be separated in this data:
+the effect is small everywhere (|ρ| ≤ 0.28). Two explanations are **plausible but not tested here**,
+and this data cannot separate them:
 
 1. **Aggregation and regression to the mean.** A listing's rating is the aggregate of its own
    reviews. A listing with three reviews has a noisy average that can sit well above the market
@@ -240,13 +245,14 @@ cannot be separated in this data:
 
 **This is not evidence that more reviews cause a lower rating.** Review count is not randomly
 assigned — older and more popular listings accumulate more reviews, and those listings differ in
-many other ways. The honest reading is that review volume and review score are **mechanically
-entangled through the aggregation process**, and the weak negative association should not be used
-as a quality signal in either direction.
+many other ways. The measured association is a fact; the aggregation story is a candidate
+explanation that was not tested, and how much of the association it explains is unknown. Review
+volume should not be used as a quality signal in either direction.
 
 ### H4 — Listing-level review scores differ across room types within a city
 
-All ten cities reject H₀ (p < 0.001), but every effect size is **negligible to small**:
+All ten cities reject H₀ (p < 0.001), but every effect size is **negligible to small**
+(ε² ≤ 0.023):
 
 | City | n (rated listings) | H | ε² | Practical size | Median rating (entire / private / hotel / shared) |
 |---|---:|---:|---:|---|---|
@@ -262,9 +268,10 @@ All ten cities reject H₀ (p < 0.001), but every effect size is **negligible to
 | Cape Town | 13,435 | 15.0 | 0.001 | negligible | 98 / 98 / 97 / 92 |
 
 **Interpretation.** This is the clearest practical-significance result in the project: the room-type
-difference in ratings is detectable at sample sizes of 3,000–48,000, yet it moves the typical rating
-by about **one point on a 0–100 scale**. Guests rate the *accommodation type* almost identically.
-Any business claim built on "hotel rooms get worse ratings" would be overstated.
+difference in ratings is detectable at sample sizes of 3,000–48,000, yet the four room-type **median**
+ratings fall within a band of just **1 to 9 points on a 0–100 scale** across the ten cities (widest
+in Istanbul, narrowest in Mexico City). Guests rate the *accommodation type* almost identically. Any
+business claim built on "hotel rooms get worse ratings" would be overstated.
 
 ### H5 — Host performance indicators and review scores
 
@@ -374,8 +381,9 @@ All figures are in `outputs/figures/` at 300 dpi and are embedded in the noteboo
 - **Truncated Reviews file — resolved.** The first supplied copy held 19.5% of the rows with
   non-random coverage; the complete file was recovered from the original archive and re-verified
   before any review analysis was run. The audit trail is in `cleaning_log.md` §1.1.
-- **Rating/review entanglement.** A listing's rating is an aggregate of its reviews, so the
-  review-count ↔ rating relationship (H3) is partly mechanical and is not read as causal.
+- **Rating/review entanglement.** A listing's rating is an aggregate of its reviews, so aggregation
+  is a plausible contributor to the review-count ↔ rating relationship (H3). How much it explains was
+  not tested, and the relationship is not read as causal.
 - **Uneven review activity.** 30.8% of listings have no review record at all; review counts depend
   on listing age and market. They are not a satisfaction measure.
 - **Association ≠ causation.** No causal claim is made about room type, capacity or reviews.
@@ -387,14 +395,16 @@ All figures are in `outputs/figures/` at 300 dpi and are embedded in the noteboo
 1. **Price by room type, never by city average.** Within every city, room type separates the price
    distribution. A single city-wide median hides a 2–3× gap between entire places and shared rooms
    in Sydney and New York.
-2. **Treat capacity as a pricing anchor.** Capacity correlates with price at ρ ≈ 0.5–0.7 in most
-   markets. Hosts and analysts should benchmark against comparable-capacity listings, not the city
-   median.
+2. **Benchmark against comparable capacity.** Capacity is associated with advertised price at
+   ρ ≈ 0.5–0.7 in most markets. Hosts and analysts should benchmark against comparable-capacity
+   listings, not the city median — the association is not a causal claim about what an extra bedroom
+   would fetch.
 3. **Do not generalise the room-type ordering across cities.** Cape Town and Bangkok behave
    differently from Paris and New York; recommendations must be market-specific.
 4. **Do not use review volume as a quality signal.** More reviews go with a slightly *lower* average
-   rating (ρ ≈ −0.21 pooled), but the link is largely mechanical — a listing's rating is an average
-   of its reviews. Treat review count as a popularity/age indicator, not a quality indicator.
+   rating (ρ ≈ −0.21 pooled). A plausible, untested explanation is aggregation — a listing's rating
+   is an average of its own reviews — but the share of the association that aggregation explains was
+   not measured. Either way, review count is not a quality measure.
 5. **Communicate uncertainty with effect sizes, not just p-values.** Report ε² and ρ alongside
    significance, and state the currency context in every price statement.
 6. **Respond quickly to guests, but do not oversell the effect.** Host response rate is the only
