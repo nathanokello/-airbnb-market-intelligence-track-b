@@ -82,6 +82,18 @@ This log records two kinds of entry:
 
 ---
 
+## F-04 · Self-audit before submission: consistency, privacy and reproducibility
+
+| | |
+|---|---|
+| **Trigger** | Feedback source: a pre-submission self-audit on 2026-12-10 — every published file was checked line by line against the executed notebook and the exported tables, and every identifier in the repository was checked against the brief's "no unnecessary host or reviewer identifiers" rule. |
+| **Issue** | Six classes of inconsistency survived the earlier work. **(A)** Stale wording still described the Reviews extract as truncated and H3 as deferred in the README, report, data-quality summary and notebook. **(B)** `docs/data_profile.txt` and one notebook cell published raw rows containing `host_id`, `host_since`, `host_location` and listing names; result tables printed p-values as `0.00e+00` (float64 underflow). **(C)** The extreme-price sensitivity check covered only 3 of the 10 cities while the README claimed the conclusions were unchanged everywhere. **(D)** Three passages claimed more than the evidence supports: "largely mechanical", "pricing anchor", and "about one rating point" for the H4 rating effect (the measured spread of the room-type **median** ratings is 1–9 points on a 0–100 scale). **(E)** The repository root still carried the assignment PDF and the working plan. **(F)** The setup section was Windows-only, did not say where reviewers get the four raw files, and shipped no pinned dependency set. |
+| **Action** | **(A)** Rewrote every stale passage so the complete 5,373,143-row extract and the tested H3 result are stated; kept the truncation-and-recovery trail as an explicitly *resolved* history note rather than deleting it. **(B)** Removed the sample-row blocks from `scripts/00_inspect.py` and regenerated `docs/data_profile.txt`; changed the notebook to display only non-identifying columns; re-executed the notebook and re-exported the HTML. **(C)** Extended the sensitivity re-run to all 10 cities and reported the three effect-size bands that move at the margin. **(D)** Reworded the untested causal claims, corrected the H4 effect bound to ε² ≤ 0.023, replaced the "one rating point" claim with the measured 1–9 point spread, and made p-values that underflow float64 print as `< 0.001` while keeping the exact numeric value in `p_value`. **(E)** Deleted the assignment PDF, moved `Project.md` to `docs/project_requirements.md` (day-by-day plan removed) and corrected the project-structure diagram. **(F)** Added Windows and macOS/Linux commands side by side, the tested Python/OS versions, the raw-data provenance table and `requirements.lock.txt`. |
+| **Outcome** | The repository is internally consistent, publishes no host or reviewer identifier values, and reproduces from a clean environment: the notebook runs end to end with 0 errors and regenerates every table and figure. **No statistical result changed** — the only table changes are the added `p_display` and `median_rating_spread` columns and full-precision `p_value` values. The three results that did move are reported plainly rather than smoothed over: Cape Town's ε² band (large → medium) and the capacity-ρ band in Istanbul, Rio de Janeiro and Bangkok. |
+| **Evidence** | `README.md` §5 and §6; `reports/analytical_report.md` §2, §6, §8; `docs/data_quality_summary.md` §1, §3, §7; `docs/project_requirements.md`; `outputs/tables/sensitivity_extremes.csv`; `requirements.lock.txt`; `scripts/00_inspect.py`; `scripts/01_validate.py`; executed `notebooks/01_airbnb_trackB.ipynb` and `reports/01_airbnb_trackB.html`. |
+
+---
+
 ## Open item carried forward
 
 | # | Issue | Status | Action required |
