@@ -1,5 +1,11 @@
 # AnalystLab Africa: Week 1 Airbnb Project (Track B: Data Science)
 
+> **Status note (added at submission time).** This file is the original Track B brief and working
+> plan of record, kept for provenance. The day-by-day plan was removed once the work was complete.
+> The analysis as submitted lives in [`../README.md`](../README.md),
+> [`../reports/analytical_report.md`](../reports/analytical_report.md) and
+> [`../notebooks/01_airbnb_trackB.ipynb`](../notebooks/01_airbnb_trackB.ipynb).
+
 **Project:** Airbnb Pricing, Location and Listing Characteristics Investigation
 **Deadline:** End of Week 1, Thursday 11:59 PM WAT
 **Submission:** Official AnalystLab Africa Week 1 Submission Form
@@ -188,41 +194,7 @@ airbnb-project/
 
 ---
 
-## 6. Two-Day Plan
-
-### Day 1: Foundation and exploration
-- [ ] Set up environment, folders and repo
-- [ ] Read both data dictionaries
-- [ ] Load Listings (pandas); load Reviews (DuckDB or Polars)
-- [ ] Check `listing_id` uniqueness
-- [ ] Validate Listings-Reviews relationship and count listings with no reviews
-- [ ] Investigate the 160 duplicate `review_id` values and document the treatment
-- [ ] Profile missing values per column
-- [ ] Inspect data types; clean the price field (symbols, text to numeric)
-- [ ] Flag zero, negative and extreme prices; document the decision
-- [ ] Write business problem, dataset inspection and success criteria
-- [ ] Finalise research questions and hypotheses
-- [ ] Start EDA (price distributions per city, room and property types)
-
-### Day 2 morning: Analysis
-- [ ] Finish EDA (review scores, review activity over time, relationships)
-- [ ] Run H1 to H3 (and H4 if time allows) with assumption checks
-- [ ] Compute effect sizes
-- [ ] Produce at least 5 visualisations
-- [ ] Independently verify key numbers
-
-### Day 2 afternoon: Packaging
-- [ ] Write the analytical report (9 sections) and limitations
-- [ ] Write recommendations
-- [ ] Write README and reproduction instructions
-- [ ] Re-run the notebook top to bottom to confirm it reproduces
-- [ ] Record the 5-10 minute presentation
-- [ ] Post on GitHub, LinkedIn and X
-- [ ] **Submit well before Thursday 11:59 PM WAT**
-
----
-
-## 7. Cleaning Log Template
+## 6. Cleaning Log Template
 
 | # | Issue found | Where | Count affected | Decision | Reason |
 |---|---|---|---|---|---|
@@ -233,7 +205,7 @@ airbnb-project/
 
 ---
 
-## 8. Do and Don't
+## 7. Do and Don't
 
 **Do**
 - Analyse prices within each city and state the currency context

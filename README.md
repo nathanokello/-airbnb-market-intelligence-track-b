@@ -52,17 +52,17 @@ scikit-posthocs · Jupyter. **Microsoft Excel is not used.**
 ## 4. Project structure
 
 ```
-AIR BNB  PROJECT/
+-airbnb-market-intelligence-track-b/
 ├── data/
-│   ├── raw/            # original CSVs — never edited
-│   └── processed/      # cleaned working copies (parquet)
-├── notebooks/          # reproducible analysis notebook
-├── scripts/            # cleaning + shared helpers
+│   ├── raw/            # original CSVs — never edited, never committed
+│   └── processed/      # cleaned working copies (parquet, gitignored)
+├── notebooks/          # reproducible analysis notebook (executed)
+├── scripts/            # data inspection + independent validation
 ├── outputs/
 │   ├── figures/        # exported charts (300 dpi)
 │   └── tables/         # exported result tables
-├── reports/            # analytical report
-├── docs/               # data-quality summary
+├── reports/            # analytical report + executed notebook (HTML)
+├── docs/               # data quality, success criteria, brief of record
 ├── cleaning_log.md     # every cleaning decision
 ├── requirements.txt
 └── README.md
@@ -148,6 +148,7 @@ Full numbers: `reports/analytical_report.md`, `outputs/tables/`, and the execute
 | Written analytical report | `reports/analytical_report.md` |
 | Contribution & collaboration evidence | `docs/contribution_and_collaboration.md` |
 | Improvements after feedback | `docs/feedback_and_improvements.md` |
+| Brief and project requirements of record | `docs/project_requirements.md` |
 | Runnable validation | `scripts/01_validate.py` |
 
 ## 8. Deliverables checklist
