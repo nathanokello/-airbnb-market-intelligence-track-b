@@ -411,5 +411,6 @@ All figures are in `outputs/figures/` at 300 dpi and are embedded in the noteboo
    host indicator weakly associated with ratings (ρ ≤ 0.17); acceptance rate shows no measurable
    relationship, so hosts should be supported on responsiveness without being promised a rating
    gain.
-7. **Do not market room type as a quality signal.** Rating differences by room type are ~1 point on
-   a 100-point scale — negligible in practice despite statistical significance.
+7. **Do not market room type as a quality signal.** The room-type median ratings fall within 1–9
+   points of each other on a 100-point scale — negligible in practice despite statistical
+   significance.

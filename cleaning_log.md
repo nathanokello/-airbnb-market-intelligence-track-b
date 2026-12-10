@@ -131,8 +131,9 @@ Rule: raw files are never modified. All work happens on copies in `data/processe
 3. **Price = advertised price**, not realised revenue, occupancy or profit.
 4. **Association ≠ causation** throughout.
 5. Duplicate `review_id` values are investigated, not assumed errors — all rows retained (§2.1).
-6. **Rating/review entanglement:** a listing's rating is an aggregate of its reviews, so the
-   review-count ↔ rating relationship is partly mechanical and is not read as causal.
+6. **Rating/review aggregation:** a listing's rating is an aggregate of its reviews, so aggregation
+   is a plausible (untested) contributor to the review-count ↔ rating relationship; how much it
+   explains was not measured and the relationship is not read as causal.
 
 ---
 
