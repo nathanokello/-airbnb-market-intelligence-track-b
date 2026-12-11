@@ -2,15 +2,12 @@
 
 **Programme:** AnalystLab Africa Experience Lab — Week 1
 **Track:** B — Data Science
-**Deadline:** Sunday, 13 December 2026, 11:59 PM WAT
-**Author:** Nathan Okello · **Repo:** https://github.com/nathanokello/-airbnb-market-intelligence-track-b
-
+**Author:** Nathan Okello 
 Statistical investigation of how advertised Airbnb prices vary by room type, capacity and
 review activity across 10 major cities — using listings and historical review records.
 
 | Link | What it is |
 |---|---|
-| [Repository](https://github.com/nathanokello/-airbnb-market-intelligence-track-b) | This project — code, notebook, figures, report |
 | [Executed notebook (HTML)](reports/01_airbnb_trackB.html) | The full analysis with outputs, open in any browser |
 | [Analytical report](reports/analytical_report.md) | 9-section written report |
 | [Data-quality summary](docs/data_quality_summary.md) | Integrity checks, missingness, price validity |
@@ -232,15 +229,4 @@ Full numbers: `reports/analytical_report.md`, `outputs/tables/`, and the execute
 - [x] Success criteria (13, with evidence) — `docs/success_criteria.md`
 
 
-### Data item — resolved
 
-- [x] ~~Complete `Reviews.csv`~~ — **resolved.** The complete 5,373,143-row file was recovered from
-      the original archive, re-verified and is used throughout; H3 and the duplicate-review-ID
-      investigation are complete. The truncated copy is kept locally in `local_archive/` for the
-      audit trail and is not published.
-
-### Final check before submitting
-
-```powershell
-.\.venv\Scripts\python.exe scripts\01_validate.py    # 34/34 checks pass
-```
