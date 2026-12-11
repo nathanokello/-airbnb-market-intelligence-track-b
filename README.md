@@ -2,7 +2,7 @@
 
 **Programme:** AnalystLab Africa Experience Lab — Week 1
 **Track:** B — Data Science
-**Deadline:** Thursday, 11:59 PM WAT
+**Deadline:** Sunday, 13 December 2026, 11:59 PM WAT
 **Author:** Nathan Okello · **Repo:** https://github.com/nathanokello/-airbnb-market-intelligence-track-b
 
 Statistical investigation of how advertised Airbnb prices vary by room type, capacity and

@@ -2,6 +2,8 @@
 
 > **Status note (added at submission time).** This file is the original Track B brief and working
 > plan of record, kept for provenance. The day-by-day plan was removed once the work was complete.
+> The brief's stated deadline below (Thursday 11:59 PM WAT) was subsequently extended by the
+> programme to **Sunday, 13 December 2026, 11:59 PM WAT** — see [`../README.md`](../README.md).
 > The analysis as submitted lives in [`../README.md`](../README.md),
 > [`../reports/analytical_report.md`](../reports/analytical_report.md) and
 > [`../notebooks/01_airbnb_trackB.ipynb`](../notebooks/01_airbnb_trackB.ipynb).
